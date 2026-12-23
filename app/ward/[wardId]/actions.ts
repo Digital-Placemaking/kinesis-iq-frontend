@@ -11,7 +11,7 @@ import {
   TOKEN_COOKIE,
 } from "@/lib/councillor/config";
 import type { CouncillorSession } from "@/lib/councillor/types";
-import { canViewWard, lockedWardFor } from "@/lib/councillor/ward-context";
+import { BRIDGE_PATH, canViewBridge, dashboardPath } from "@/lib/councillor/ward-context";
 import { DEFAULT_WARD, isWardEnabled, parseWard, wardPath } from "@/lib/councillor/wards";
 
 /** The ward the submitting page belonged to (hidden `ward` field). */
@@ -72,9 +72,7 @@ export async function loginAction(
 
   const session: CouncillorSession = {
     email: result.user.email,
-    role: result.profile.role,
-    assigned_ward: result.profile.assigned_ward,
-    dataset_scope: result.profile.dataset_scope,
+    ...result.profile,
   };
 
   const jar = await cookies();
@@ -83,12 +81,11 @@ export async function loginAction(
   const { maxAge, expires } = cookieLifetime(result.expires_at);
 
   jar.set(TOKEN_COOKIE, result.access_token, { ...base, maxAge, expires });
-  jar.set(SESSION_COOKIE, JSON.stringify(session), { ...base, maxAge, expires });
 
-  // Land on the ward they signed in from, unless their role pins them elsewhere.
-  redirect(
-    wardPath(canViewWard(session, requested) ? requested : lockedWardFor(session)!)
-  );
+  if (formData.get("site") === "blue_water_bridge" && canViewBridge(session)) {
+    redirect(BRIDGE_PATH);
+  }
+  redirect(dashboardPath(session, requested));
 }
 
 export async function logoutAction(formData: FormData) {
@@ -98,6 +95,7 @@ export async function logoutAction(formData: FormData) {
   // Next requires matching path (and ideally same attributes) to clear cookies.
   jar.set(TOKEN_COOKIE, "", { ...base, maxAge: 0 });
   jar.set(SESSION_COOKIE, "", { ...base, maxAge: 0 });
+  if (formData.get("site") === "blue_water_bridge") redirect(BRIDGE_PATH);
   redirect(wardPath(wardFromForm(formData), "/login"));
 }
 

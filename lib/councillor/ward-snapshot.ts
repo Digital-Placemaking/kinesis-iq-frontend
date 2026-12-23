@@ -7,7 +7,7 @@ import { authedFetch, getSession } from "./api";
 import { TOKEN_COOKIE } from "./config";
 import type { Bundles } from "./drilldown";
 import type { HotspotsBundle, TopSignals, WardStoryView, WeeklyOverviewResponse } from "./types";
-import { canViewWard, lockedWardFor } from "./ward-context";
+import { canViewWard, dashboardPath } from "./ward-context";
 import { parseWard, wardPath } from "./wards";
 
 interface WardSnapshot extends Bundles {
@@ -21,11 +21,13 @@ async function snapshotRequest(wardId: string) {
   const [session, jar] = await Promise.all([getSession(), cookies()]);
   const token = jar.get(TOKEN_COOKIE)?.value;
   if (!session || !token) redirect(wardPath(ward, "/login"));
-  if (!canViewWard(session, ward)) redirect(wardPath(lockedWardFor(session)!));
+  if (!canViewWard(session, ward)) redirect(dashboardPath(session, ward));
 
   // The gateway chooses the analysis date, resolution, and baseline.
   const query = new URLSearchParams({ ward_id: wardId }).toString();
-  const key = createHash("sha256").update(token).update("\0").update(query).digest("hex");
+  const key = createHash("sha256").update(token).update("\0")
+    .update(JSON.stringify([session.role, session.dataset_scope, session.access_scope, session.assigned_ward, query]))
+    .digest("hex");
 
   return { token, query, tag: `ward-snapshot:${key}` };
 }

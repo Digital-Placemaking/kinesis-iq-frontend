@@ -4,12 +4,10 @@
  * All calls run server-side (server components / server actions) so the bearer
  * token stays in an httpOnly cookie and never reaches the browser.
  */
-import { decodeJwt } from "jose";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import {
   COUNCILLOR_API_URL,
-  SESSION_COOKIE,
   TOKEN_COOKIE,
 } from "./config";
 import type { CouncillorSession, LoginResult } from "./types";
@@ -60,21 +58,14 @@ export async function loginRequest(
   return (await res.json()) as LoginResult;
 }
 
-/**
- * Read the session stored at login (role/ward/scope).
- * Check token expiry before serving cached ward data. The gateway validates
- * the token when building each snapshot, and cache keys bind to the full token.
- */
+/** Recheck assignments on each server render, including before any snapshot cache hit. */
 export const getSession = cache(async (): Promise<CouncillorSession | null> => {
-  const jar = await cookies();
-  const token = jar.get(TOKEN_COOKIE)?.value;
-  const raw = jar.get(SESSION_COOKIE)?.value;
-  if (!token || !raw) return null;
+  const token = (await cookies()).get(TOKEN_COOKIE)?.value;
+  if (!token) return null;
   try {
-    const { exp } = decodeJwt(token);
-    if (typeof exp !== "number" || exp <= Date.now() / 1000) return null;
-    return JSON.parse(raw) as CouncillorSession;
-  } catch {
-    return null;
+    return await authedFetch<CouncillorSession>("/profile", token);
+  } catch (error) {
+    if (error instanceof ApiError && [401, 403].includes(error.status)) return null;
+    throw error;
   }
 });

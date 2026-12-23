@@ -1,13 +1,7 @@
-/**
- * Server helpers that turn a `[wardId]` route param into a Ward and apply the
- * same role scoping the backend enforces (see kinesis-iq-backend/main.py
- * `_resolve_indicators`): councillors and staff are locked to their assigned
- * ward; analysts, internal and demo observers may open any ward.
- */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { CouncillorSession, KinesisRole } from "./types";
-import { DEFAULT_WARD, isWardEnabled, parseWard, type Ward } from "./wards";
+import type { CouncillorSession } from "./types";
+import { isWardEnabled, parseWard, wardPath, type Ward } from "./wards";
 
 export type WardParams = Promise<{ wardId: string }>;
 
@@ -39,16 +33,27 @@ export function wardMetadata<P extends { wardId: string } = { wardId: string }>(
   };
 }
 
-const WARD_LOCKED_ROLES: KinesisRole[] = ["councillor", "staff"];
+export const BRIDGE_PATH = "/sites/blue-water-bridge";
 
-/** The ward a session is pinned to, or null if the role may roam. */
-export function lockedWardFor(session: CouncillorSession): Ward | null {
-  if (!WARD_LOCKED_ROLES.includes(session.role)) return null;
-  // Mirrors the backend, which falls back to Ward 07 for an unassigned councillor.
-  return parseWard(session.assigned_ward) ?? DEFAULT_WARD;
+export function canViewBridge(session: CouncillorSession): boolean {
+  return session.dataset_scope === "real" && (
+    (session.access_scope === "site" && session.role === "staff" &&
+      session.assigned_site === "blue_water_bridge" && session.assigned_ward === null) ||
+    (session.access_scope === "global" && session.role === "internal")
+  );
+}
+
+/** A site account must never fall through to a default ward. */
+export function dashboardPath(session: CouncillorSession, requested: Ward): string {
+  if (session.access_scope === "site" && canViewBridge(session)) return BRIDGE_PATH;
+  if (session.access_scope === "ward") {
+    const assigned = parseWard(session.assigned_ward);
+    if (assigned) return wardPath(assigned);
+  }
+  if (["city", "global", "sandbox"].includes(session.access_scope)) return wardPath(requested);
+  notFound();
 }
 
 export function canViewWard(session: CouncillorSession, ward: Ward): boolean {
-  const locked = lockedWardFor(session);
-  return !locked || locked.id === ward.id;
+  return dashboardPath(session, ward) === wardPath(ward);
 }

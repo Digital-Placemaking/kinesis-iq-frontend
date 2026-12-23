@@ -1,13 +1,11 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/councillor/api";
 import {
-  canViewWard,
-  lockedWardFor,
+  dashboardPath,
   resolveWard,
   wardMetadata,
   type WardParams,
 } from "@/lib/councillor/ward-context";
-import { wardPath } from "@/lib/councillor/wards";
 import { LoginForm } from "./LoginForm";
 
 export const generateMetadata = wardMetadata((ward) => `Sign in · KinesisIQ ${ward.label}`);
@@ -16,7 +14,7 @@ export default async function WardLoginPage({ params }: { params: WardParams }) 
   const ward = await resolveWard(params);
   const session = await getSession();
   if (session) {
-    redirect(wardPath(canViewWard(session, ward) ? ward : lockedWardFor(session)!));
+    redirect(dashboardPath(session, ward));
   }
 
   return (

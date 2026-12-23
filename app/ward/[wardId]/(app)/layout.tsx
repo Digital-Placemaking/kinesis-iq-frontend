@@ -4,7 +4,7 @@ import { Loader2, LogOut } from "lucide-react";
 import { getSession } from "@/lib/councillor/api";
 import {
   canViewWard,
-  lockedWardFor,
+  dashboardPath,
   resolveWard,
   type WardParams,
 } from "@/lib/councillor/ward-context";
@@ -29,7 +29,7 @@ export default async function WardAppLayout({
   // Councillors/staff only see their own ward — send them home instead of
   // rendering another ward's chrome over their own data.
   if (!canViewWard(session, ward)) {
-    redirect(wardPath(lockedWardFor(session)!));
+    redirect(dashboardPath(session, ward));
   }
 
   return (

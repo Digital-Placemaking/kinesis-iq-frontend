@@ -207,7 +207,9 @@ export type KinesisRole =
   | "demo_observer";
 
 export interface CouncillorSession {
-  email: string;
+  email: string | null;
+  access_scope: "ward" | "site" | "city" | "global" | "sandbox";
+  assigned_site: string | null;
   role: KinesisRole;
   assigned_ward: string | null;
   dataset_scope: "real" | "sandbox";
@@ -218,9 +220,5 @@ export interface LoginResult {
   token_type: string;
   expires_at: number;
   user: { id: string; email: string };
-  profile: {
-    role: KinesisRole;
-    assigned_ward: string | null;
-    dataset_scope: "real" | "sandbox";
-  };
+  profile: Omit<CouncillorSession, "email">;
 }
