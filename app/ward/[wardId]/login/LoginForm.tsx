@@ -7,12 +7,13 @@ import { loginAction, type LoginState } from "../actions";
 
 const initial: LoginState = {};
 
-export function LoginForm({ ward }: { ward: number }) {
+export function LoginForm({ ward }: { ward?: number }) {
   const [state, formAction, pending] = useActionState(loginAction, initial);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
-      <input type="hidden" name="ward" value={ward} />
+      {ward ? <input type="hidden" name="ward" value={ward} /> :
+        <input type="hidden" name="site" value="blue_water_bridge" />}
       <div className="flex flex-col gap-1.5">
         <label htmlFor="email" className="text-sm font-medium text-slate-200">
           Email
