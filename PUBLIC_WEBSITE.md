@@ -19,7 +19,7 @@ The handout copy is edited for the web. Shared explanations appear once per page
 - `app/components/PublicLayout.tsx` selects the public routes. Tenant and admin screens manage their own chrome. Several include the shared footer directly.
 - `app/components/marketing/Brand.tsx` supplies the shared navigation list and KinesisIQ Inc. wordmark.
 - `Content.tsx` holds diagrams, native disclosure lists, Aporia, fieldwork and closing links. `Enterprise.tsx` is shared between Home and How It Works.
-- `Skyline.tsx` draws moving lights over the Toronto illustration. The animation ends within five seconds and respects reduced motion preferences.
+- `Skyline.tsx` draws moving lights over the Toronto illustration. The light trails and tower beacon loop continuously and respect reduced motion preferences.
 - `Example.tsx` contains the sample crossing data and evidence stages. Each stage includes a written explanation alongside the plotted values.
 - `marketing.css` scopes public typography and colour to KinesisIQ components. Use navy backgrounds, logo orange (`#f98600`) for text highlights and warm gold for button fills. The mobile menu starts at 980px and columns stack at 800px.
 - [Image sources and generation prompts](docs/art-direction.md) cover the artwork in `public/images/kinesisiq/`. The supplied diagrams open at their original resolution. Keep the adjacent text meaningful on its own.
@@ -31,7 +31,7 @@ Use the project environment described in the README. The application proxy expec
 Run `npm ci`, then `npm run dev`. Use `npm run build` for a production compile and type check.
 
 1. At phone and desktop widths, visit all public routes. Check the logo, menu, section anchors, demo and return link.
-2. Check that the skyline settles after its opening animation. With reduced motion enabled, verify that no signal animation plays.
+2. Check that the skyline lights continue moving past the five-second mark without a visible jump. With reduced motion enabled, verify that no signal animation plays.
 3. Open full-size diagrams and expand the application examples. Step through the four crossing stages and restart the example.
 4. Check both form modes and required fields. Use a configured test mailbox for delivery tests.
 5. Confirm that admin sign-in has no public navigation and the demo has only one header and footer.

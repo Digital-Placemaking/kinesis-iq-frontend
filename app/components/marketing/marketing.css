@@ -48,10 +48,10 @@
 .kiq-sky { position: absolute; inset: 0 0 0 auto; width: max(100%, 165vh); max-width: 124%; height: 100%; }
 .kiq-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #060e1c 0%, #060e1ce8 6%, transparent 25%), linear-gradient(90deg,#060e1c 4%,#060e1ceb 32%,#060e1c99 48%,transparent 67%); }
 .kiq-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
-.kiq-sky path { stroke: #fff3bf; stroke-width: 2; stroke-linecap: round; stroke-dasharray: .24 22; filter: drop-shadow(0 0 5px #ffae45); animation: kiq-flow 5s linear; }
+.kiq-sky path { stroke: #fff3bf; stroke-width: 2; stroke-linecap: round; stroke-dasharray: .24 22; filter: drop-shadow(0 0 5px #ffae45); animation: kiq-flow 5s linear infinite; }
 .kiq-sky path:nth-of-type(2) { animation-duration: 4s; }
 .kiq-sky path:nth-of-type(3) { animation-duration: 3.5s; animation-direction: reverse; }
-.kiq-beacon { fill: #fff3d0; filter: drop-shadow(0 0 10px orange); animation: kiq-pulse 3s ease-in-out; }
+.kiq-beacon { fill: #fff3d0; filter: drop-shadow(0 0 10px orange); animation: kiq-pulse 3s ease-in-out infinite; }
 @keyframes kiq-flow { to { stroke-dashoffset: -44.48; } }
 @keyframes kiq-pulse { 50% { opacity: .15; } }
 
