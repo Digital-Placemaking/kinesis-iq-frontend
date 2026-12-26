@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Quote } from "lucide-react";
 import AuthCallbackHandler from "./components/AuthCallbackHandler";
 import {
   Architecture,
@@ -15,6 +15,19 @@ import { Skyline } from "./components/marketing/Skyline";
 export const metadata = {
   title: { absolute: "KinesisIQ Inc. | Governed Predictive Intelligence" },
 };
+
+const testimonials = [
+  {
+    text: "Your technology, it looks fantastic.",
+    author: "Sharon Sukhdeo",
+    role: "Program Manager, Ontario Centre of Innovation",
+  },
+  {
+    text: "…we're genuinely impressed by what you're building. The vision of transforming physical spaces into AI smart hubs, making the physical world as measurable and responsive as the digital one, is a sophisticated approach to bridging the gap between our physical and digital environments.",
+    author: "Tessa Clarance",
+    role: "Chief of Staff, GetFresh Ventures",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -89,6 +102,22 @@ export default function HomePage() {
       <Evidence />
       <Fieldwork />
       <Closing />
+      <section
+        id="testimonials"
+        className="kiq-wrap kiq-testimonials"
+        aria-label="Testimonials"
+      >
+        {testimonials.map(({ text, author, role }) => (
+          <figure key={author}>
+            <Quote aria-hidden="true" size={32} fill="currentColor" />
+            <blockquote>{text}</blockquote>
+            <figcaption>
+              <strong>{author}</strong>
+              {role}
+            </figcaption>
+          </figure>
+        ))}
+      </section>
       <aside className="kiq-wrap kiq-map-credit" aria-label="Toronto map credits">
         Toronto skyline based on{" "}
         <a href="https://www.openstreetmap.org/copyright">
