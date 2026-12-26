@@ -59,7 +59,7 @@ export default async function Ward7AppLayout({
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto w-full max-w-7xl px-4 py-3 text-center text-xs text-slate-400">
-          Digital Placemaking Inc. · KinesisIQ Platform · Ward {WARD.id} Dashboard
+          KinesisIQ Inc. · KinesisIQ Platform · Ward {WARD.id} Dashboard
         </div>
       </footer>
     </div>

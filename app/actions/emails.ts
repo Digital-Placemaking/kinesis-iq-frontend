@@ -446,7 +446,7 @@ export async function sendMassEmail(
 
       try {
         const { data, error } = await resend.emails.send({
-          from: fromEmail || "Digital Placemaking <onboarding@resend.dev>",
+          from: fromEmail || "KinesisIQ Inc. <onboarding@resend.dev>",
           to: batch,
           subject: subject,
           html: body,
