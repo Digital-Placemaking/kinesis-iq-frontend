@@ -2,7 +2,9 @@
 
 The hero uses `kinesisiq.webp` from the supplied Kinesis IQ Logo PNG and `aporia.jpg` from KinesisIQ Home Page.docx. The SVG in `Brand.tsx` frames the two wordmarks together.
 
-The four illustrations in `public/images/kinesisiq/` were created with the built-in Imagegen tool and encoded as WebP. The scenes are illustrative. Do not present them as photographs of pilot sites. The JPEG architecture diagrams come from the supplied briefs and handouts. The PNG brand assets and browser icons use the two supplied KinesisIQ marks.
+The home page uses the waterfront and original particle data from version 8 of the [Toronto site](https://kinesisiq-toronto.breathtakingray6.chatgpt.site/). The image `waterfront.webp` is the still frame for `toronto.bin`. The adapted OpenStreetMap geometry is available as `toronto.geo.json` under ODbL. The separate `toronto.webp` illustration remains on the contact page.
+
+The four illustrations listed below in `public/images/kinesisiq/` were created with the built-in Imagegen tool and encoded as WebP. The scenes are illustrative. Do not present them as photographs of pilot sites. The JPEG architecture diagrams come from the supplied briefs and handouts. The PNG brand assets and browser icons use the two supplied KinesisIQ marks.
 
 ## Generation prompts
 

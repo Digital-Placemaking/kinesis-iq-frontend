@@ -89,6 +89,17 @@ export default function HomePage() {
       <Evidence />
       <Fieldwork />
       <Closing />
+      <aside className="kiq-wrap kiq-map-credit" aria-label="Toronto map credits">
+        Toronto skyline based on{" "}
+        <a href="https://www.openstreetmap.org/copyright">
+          © OpenStreetMap contributors
+        </a>{" "}
+        via <a href="https://openfreemap.org/">OpenFreeMap</a> and{" "}
+        <a href="https://openmaptiles.org/">OpenMapTiles</a>.{" "}
+        <a href="/images/kinesisiq/toronto.geo.json" download>
+          Download the adapted map data (ODbL)
+        </a>
+      </aside>
     </main>
   );
 }
