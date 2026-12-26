@@ -42,9 +42,9 @@
 .kiq-intro > * { width: fit-content; }
 .kiq-intro .kiq-hero-logos {
   display: block;
-  width: min(100%, clamp(265px, 25vw, 378px));
+  width: min(calc(100% - .5rem), clamp(212px, 20vw, 302px));
   height: auto;
-  margin: 0 0 clamp(20px, 2vw, 32px) -.3rem;
+  margin: 0 0 clamp(20px, 2vw, 32px) .5rem;
   color: var(--soft);
   mix-blend-mode: screen;
 }
