@@ -21,7 +21,7 @@ The handout copy is edited for the web. Shared explanations appear once per page
 - `Content.tsx` holds diagrams, native disclosure lists, Aporia, fieldwork and closing links. `Enterprise.tsx` is shared between Home and How It Works.
 - `Skyline.tsx` draws moving lights over the Toronto illustration. The animation ends within five seconds and respects reduced motion preferences.
 - `Example.tsx` contains the sample crossing data and evidence stages. Each stage includes a written explanation alongside the plotted values.
-- `marketing.css` scopes public typography and colour to KinesisIQ components. Use navy backgrounds, a warm gold italic emphasis and an orange product accent. The mobile menu starts at 980px and columns stack at 800px.
+- `marketing.css` scopes public typography and colour to KinesisIQ components. Use navy backgrounds, logo orange (`#f98600`) for text highlights and warm gold for button fills. The mobile menu starts at 980px and columns stack at 800px.
 - [Image sources and generation prompts](docs/art-direction.md) cover the artwork in `public/images/kinesisiq/`. The supplied diagrams open at their original resolution. Keep the adjacent text meaningful on its own.
 
 ## Running and checking

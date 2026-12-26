@@ -1,6 +1,7 @@
 .kiq {
   --ink: #060e1c;
   --gold: #f2cb90;
+  --text-accent: #f98600;
   --line: #a2bad03d;
   --soft: #c2cedd;
   background: var(--ink);
@@ -20,7 +21,7 @@
 .kiq-brand img { border-radius: 50%; }
 .kiq-brand small { font-size: .72em; font-weight: 450; color: var(--soft); letter-spacing: -.035em; }
 .kiq-nav, .kiq-footer nav, .kiq-index nav { display: flex; gap: clamp(18px, 2.3vw, 45px); align-items: center; font-size: 15px; font-weight: 500; }
-.kiq nav a:hover, .kiq-footer a:hover, .kiq-nav [aria-current] { color: var(--gold); }
+.kiq nav a:hover, .kiq-footer a:hover, .kiq-nav [aria-current] { color: var(--text-accent); }
 .kiq-menu { display: none; }
 .kiq-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -32,7 +33,7 @@
 .kiq-outline:hover { background: #ffffff14; border-color: white; }
 .kiq-bar .kiq-button { min-height: 45px; padding-inline: 20px; font-size: 15px; }
 .kiq h1, .kiq h2 { font-size: clamp(42px, 4.35vw, 72px); line-height: 1.07; font-weight: 460; letter-spacing: -.061em; text-wrap: balance; }
-.kiq em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-style: italic; font-size: 1.065em; letter-spacing: -.058em; color: var(--gold); }
+.kiq em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-style: italic; font-size: 1.065em; letter-spacing: -.058em; color: var(--text-accent); }
 .kiq h3 { font-size: clamp(21px, 1.9vw, 30px); font-weight: 500; letter-spacing: -.035em; line-height: 1.22; }
 .kiq p { color: var(--soft); font-size: clamp(16px, 1.28vw, 20px); letter-spacing: -.013em; line-height: 1.65; max-width: 64ch; margin-top: 21px; text-wrap: pretty; }
 .kiq .kiq-deck { font-size: clamp(20px, 1.68vw, 28px); color: white; font-weight: 450; line-height: 1.4; letter-spacing: -.03em; }
@@ -62,7 +63,7 @@
 .kiq-sector { border-bottom: 1px solid var(--line); }
 .kiq-inner h1 { font-size: clamp(54px, 5.5vw, 92px); }
 .kiq-inner h2 { font-size: clamp(37px, 3.7vw, 62px); }
-.kiq-textlink { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-size: 16px; font-weight: 500; margin-top: 25px; }
+.kiq-textlink { display: inline-flex; align-items: center; gap: 10px; color: var(--text-accent); font-size: 16px; font-weight: 500; margin-top: 25px; }
 .kiq-textlink:hover { color: white; }
 .kiq-photo { width: 100%; position: relative; aspect-ratio: 1.36; border-radius: 7px; overflow: hidden; background: #0b1727; }
 .kiq-photo img { object-fit: cover; transition: transform 1s ease; }
@@ -82,14 +83,14 @@
 .kiq-rows details, .kiq-list li { border-bottom: 1px solid var(--line); }
 .kiq-rows summary { padding: 23px 0; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: clamp(19px,1.6vw,25px); font-weight: 450; letter-spacing: -.028em; line-height: 1.25; }
 .kiq-rows summary::-webkit-details-marker { display: none; }
-.kiq-rows summary:hover, .kiq-rows details[open] summary, .kiq-rows svg { color: var(--gold); }
+.kiq-rows summary:hover, .kiq-rows details[open] summary, .kiq-rows svg { color: var(--text-accent); }
 .kiq-rows svg { flex: none; }
 .kiq-rows details[open] svg { transform: rotate(45deg); }
 .kiq-rows p { margin: -5px 0 24px; max-width: 50ch; }
 .kiq p.kiq-note { margin-top: 44px; border-left: 2px solid var(--gold); padding-left: 24px; max-width: 79ch; }
 .kiq-list { counter-reset: stage; }
 .kiq-list li { padding: 24px 0 24px 48px; counter-increment: stage; position: relative; }
-.kiq-list li::before { content: counter(stage, decimal-leading-zero); position: absolute; top: 29px; left: 0; font: 500 14px/1.2 var(--font-geist-mono), monospace; color: var(--gold); }
+.kiq-list li::before { content: counter(stage, decimal-leading-zero); position: absolute; top: 29px; left: 0; font: 500 14px/1.2 var(--font-geist-mono), monospace; color: var(--text-accent); }
 .kiq-list p, .kiq-field p { margin-top: 10px; }
 .kiq-list h3 { font-size: clamp(21px, 1.55vw, 26px); }
 .kiq-field .kiq-photo { aspect-ratio: 1.65; margin-bottom: 28px; }
@@ -100,10 +101,10 @@ aside.kiq-quote { display: block; }
 .kiq-table { width: 100%; table-layout: fixed; text-align: left; }
 .kiq-table td, .kiq-table th { width: 50%; border-bottom: 1px solid var(--line); padding: 19px 5% 19px 0; font-size: clamp(17px,1.4vw,22px); vertical-align: top; }
 .kiq-table td:first-child { color: var(--soft); }
-.kiq-table th { color: var(--gold); font-weight: 500; }
+.kiq-table th { color: var(--text-accent); font-weight: 500; }
 .kiq-index { padding-block: 34px; justify-content: center; }
 .kiq-index a { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(17px,1.5vw,23px); }
-.kiq-index svg { width: 18px; color: var(--gold); }
+.kiq-index svg { width: 18px; color: var(--text-accent); }
 .kiq-close { padding-block: clamp(65px, 7vw, 120px); }
 .kiq-close h2 { max-width: 16em; }
 .kiq-close .kiq-button { flex-shrink: 0; }
@@ -200,7 +201,7 @@ aside.kiq-quote { display: block; }
 .kiq-steps { display: grid; grid-template-columns: repeat(4,1fr); margin: 44px 0; }
 .kiq-steps button { text-align: left; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: clamp(16px,1.45vw,22px); font-weight: 500; color: var(--soft); }
 .kiq-steps span { font: 13px var(--font-geist-mono), monospace; margin-right: .7em; }
-.kiq-steps button[aria-pressed="true"], .kiq-steps button:hover { border-color: var(--gold); color: var(--gold); }
+.kiq-steps button[aria-pressed="true"], .kiq-steps button:hover { border-color: var(--gold); color: var(--text-accent); }
 .kiq-example h3 { font-size: clamp(28px, 2.55vw, 41px); }
 .kiq-example svg text { fill: var(--soft); font: 15px var(--font-geist-mono), monospace; }
 .kiq-example figcaption { color: var(--soft); font-size: 14px; margin-top: 16px; }
