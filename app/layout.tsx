@@ -9,6 +9,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import PublicLayout from "./components/PublicLayout";
 import "./globals.css";
+import "./components/marketing/marketing.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,14 +23,14 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Digital Placemaking",
-    template: "%s | Digital Placemaking",
+    default: "KinesisIQ Inc.",
+    template: "%s | KinesisIQ Inc.",
   },
-  description: "Digital Placemaking",
+  description:
+    "Governed predictive intelligence from KinesisIQ and Aporia. Connect real-world signals, anticipate emerging conditions and check the evidence before acting.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
     apple: [
@@ -55,9 +56,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         {/* 
           Safe use of dangerouslySetInnerHTML: 
           - Static, hardcoded script (no user input)
