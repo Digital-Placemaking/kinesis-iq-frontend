@@ -8,6 +8,7 @@ import {
   Fieldwork,
 } from "./components/marketing/Content";
 import { Enterprise } from "./components/marketing/Enterprise";
+import { Example } from "./components/marketing/Example";
 import { Skyline } from "./components/marketing/Skyline";
 
 export const metadata = {
@@ -64,12 +65,13 @@ export default function HomePage() {
             candidate actions against the underlying evidence. It can flag
             contradictions and stop unsupported actions before execution.
           </p>
-          <Link href="/how-it-works" className="kiq-textlink">
+          <Link href="#how" className="kiq-textlink">
             How it works <ArrowRight size={18} />
           </Link>
         </div>
         <Architecture />
       </section>
+      <Example />
       <section className="kiq-statement">
         <div className="kiq-wrap">
           <h2>
