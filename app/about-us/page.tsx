@@ -5,7 +5,6 @@ import {
   Closing,
   Evidence,
   Fieldwork,
-  Label,
   Photo,
 } from "../components/marketing/Content";
 
@@ -41,7 +40,6 @@ export default function About() {
     <main id="main" className="kiq">
       <section className="kiq-wrap kiq-section kiq-split kiq-inner">
         <div>
-          <Label>KinesisIQ Inc.</Label>
           <h1>
             KinesisIQ <em>+ Aporia</em>
           </h1>
@@ -61,7 +59,6 @@ export default function About() {
       </section>
       <section className="kiq-band">
         <div className="kiq-wrap kiq-section">
-          <Label>Earlier awareness</Label>
           <h2>
             What changes <em>first?</em>
           </h2>
@@ -107,7 +104,6 @@ export default function About() {
       </section>
       <section className="kiq-wrap kiq-section kiq-split kiq-use">
         <div>
-          <Label>Illustrative transport scenario</Label>
           <h2>
             From data to <em>foresight.</em>
           </h2>
@@ -130,7 +126,6 @@ export default function About() {
       <Evidence />
       <section className="kiq-wrap kiq-section kiq-split">
         <div>
-          <Label>Current applications</Label>
           <h2>
             Where teams put predictions <em>to work.</em>
           </h2>

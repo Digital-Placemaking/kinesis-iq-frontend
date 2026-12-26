@@ -5,10 +5,6 @@ import type { ReactNode } from "react";
 
 const base = "/images/kinesisiq/";
 
-export function Label({ children }: { children: ReactNode }) {
-  return <div className="kiq-label">{children}</div>;
-}
-
 export function Photo({
   scene,
   priority = false,
@@ -100,7 +96,6 @@ export function Evidence() {
     <section className="kiq-band">
       <div className="kiq-wrap kiq-section kiq-split">
         <div>
-          <Label>Aporia</Label>
           <h2>
             What does the evidence <em>support?</em>
           </h2>
@@ -144,7 +139,6 @@ export function Evidence() {
 export function Fieldwork() {
   return (
     <section className="kiq-wrap kiq-section">
-      <Label>Applications and research</Label>
       <h2>
         From research to <em>operations.</em>
       </h2>
@@ -175,7 +169,6 @@ export function Fieldwork() {
         </article>
       </div>
       <aside className="kiq-quote">
-        <Label>Mitacs research</Label>
         <p>
           Aporia is part of two national research projects with Mitacs. An
           international AI researcher reviewing the work wrote, “The project is

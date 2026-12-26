@@ -6,7 +6,6 @@ import {
   Closing,
   DiagramLink,
   Evidence,
-  Label,
   Photo,
 } from "../components/marketing/Content";
 import { Enterprise } from "../components/marketing/Enterprise";
@@ -100,7 +99,6 @@ export default function HowItWorks() {
   return (
     <main id="main" className="kiq">
       <section className="kiq-wrap kiq-section kiq-inner">
-        <Label>How it works</Label>
         <h1>
           Governed Predictive <em>Intelligence.</em>
         </h1>
@@ -130,7 +128,6 @@ export default function HowItWorks() {
       <Example />
       <section id="applications" className="kiq-band">
         <div className="kiq-wrap kiq-index">
-          <Label>Applications</Label>
           <nav aria-label="Applications">
             <a href="#transportation">
               Transportation <ArrowDown />
@@ -149,8 +146,8 @@ export default function HowItWorks() {
           className="kiq-wrap kiq-section kiq-sector"
           id={sector.id}
           key={sector.id}
+          aria-label={sector.label}
         >
-          <Label>{sector.label}</Label>
           <h2>
             {sector.question}
             <em>{sector.emphasis}</em>

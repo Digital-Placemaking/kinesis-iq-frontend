@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { Label } from "./Content";
 
 const steps = [
   {
@@ -42,7 +41,6 @@ export function Example() {
   return (
     <section className="kiq-band" aria-label="Illustrative crossing scenario">
       <div className="kiq-wrap kiq-section">
-        <Label>Illustrative scenario · Sample data</Label>
         <h2>
           Should we <em>divert traffic?</em>
         </h2>
@@ -130,7 +128,7 @@ export function Example() {
                 21 min
               </text>
             </svg>
-            <figcaption>{step.note}</figcaption>
+            <figcaption>Sample data · {step.note}</figcaption>
           </figure>
         </div>
       </div>

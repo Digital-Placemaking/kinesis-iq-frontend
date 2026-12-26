@@ -1,4 +1,3 @@
-import { Label } from "../components/marketing/Content";
 import { ContactForm } from "./ContactForm";
 
 export const metadata = { title: "Contact" };
@@ -13,7 +12,6 @@ export default async function ContactPage({
     <main id="main" className="kiq kiq-contact">
       <div className="kiq-wrap kiq-section kiq-split kiq-inner">
         <div>
-          <Label>KinesisIQ Inc.</Label>
           <h1>
             {demo ? (
               <>

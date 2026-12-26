@@ -1,14 +1,8 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { Crosshair, Mouse, Pause, Play } from "lucide-react";
-import { useState } from "react";
 
 export function Skyline() {
-  const [paused, setPaused] = useState(false);
   return (
-    <div className="kiq-scene" data-paused={paused}>
+    <div className="kiq-scene" aria-hidden="true">
       <div className="kiq-sky">
         <Image
           src="/images/kinesisiq/toronto.webp"
@@ -19,7 +13,6 @@ export function Skyline() {
           unoptimized
         />
         <svg
-          aria-hidden="true"
           viewBox="0 0 1774 887"
           preserveAspectRatio="none"
         >
@@ -37,24 +30,6 @@ export function Skyline() {
             d="M747 598 C1100 602 985 442 1190 480 S1663 247 1774 122"
           />
         </svg>
-      </div>
-      <div className="kiq-wrap kiq-instruments">
-        <Link className="kiq-scroll" href="#platform">
-          <Mouse size={18} /> Scroll to explore
-        </Link>
-        <div className="kiq-caption">
-          <div className="kiq-signal">
-            <strong>Emerging Patterns</strong>Turn signals into strategy
-          </div>
-          <Crosshair size={16} /> Toronto, ON{" "}
-          <span>43.6532° N &nbsp; 79.3832° W</span>
-          <button
-            aria-label={paused ? "Play animation" : "Pause animation"}
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play size={15} /> : <Pause size={15} />}
-          </button>
-        </div>
       </div>
     </div>
   );

@@ -1,9 +1,8 @@
-import { Applications, DiagramLink, Label, Photo } from "./Content";
+import { Applications, DiagramLink, Photo } from "./Content";
 
 export function Enterprise() {
   return (
     <section id="enterprise" className="kiq-wrap kiq-section">
-      <Label>Enterprise intelligence</Label>
       <h2>
         How is your business <em>changing?</em>
       </h2>
@@ -47,7 +46,6 @@ export function Enterprise() {
           </DiagramLink>
         </div>
         <div>
-          <Label>Enterprise applications</Label>
           <Applications
             rows={[
               [

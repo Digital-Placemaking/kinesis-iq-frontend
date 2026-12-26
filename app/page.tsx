@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import AuthCallbackHandler from "./components/AuthCallbackHandler";
 import {
   Architecture,
   Closing,
   Evidence,
   Fieldwork,
-  Label,
 } from "./components/marketing/Content";
 import { Enterprise } from "./components/marketing/Enterprise";
 import { Skyline } from "./components/marketing/Skyline";
@@ -21,11 +20,6 @@ export default function HomePage() {
       <AuthCallbackHandler />
       <section className="kiq-hero">
         <div className="kiq-wrap kiq-intro">
-          <Label>
-            <span>
-              <b>KinesisIQ</b> + Aporia
-            </span>
-          </Label>
           <h1>
             Governed Predictive
             <br />
@@ -43,7 +37,6 @@ export default function HomePage() {
               Explore the Platform
             </Link>
             <Link className="kiq-button kiq-outline" href="/demo/reporting">
-              <Play size={17} />
               View Live Demo
             </Link>
           </div>
@@ -52,7 +45,6 @@ export default function HomePage() {
       </section>
       <section id="platform" className="kiq-wrap kiq-section kiq-split">
         <div>
-          <Label>The platform</Label>
           <h2>
             What is <em>KinesisIQ?</em>
           </h2>
@@ -80,7 +72,6 @@ export default function HomePage() {
       </section>
       <section className="kiq-statement">
         <div className="kiq-wrap">
-          <Label>KinesisIQ + Aporia</Label>
           <h2>
             See what’s changing.
             <br />
