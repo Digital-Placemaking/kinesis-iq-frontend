@@ -1,9 +1,21 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 export function Skyline() {
+  const scene = useRef<HTMLDivElement>(null);
+  // Measure the stationary frame so moving the artwork cannot change its scroll progress.
+  const { scrollYProgress } = useScroll({
+    target: scene,
+    offset: ["start 80px", "end 80px"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+
   return (
-    <div className="kiq-scene" aria-hidden="true">
-      <div className="kiq-sky">
+    <div ref={scene} className="kiq-scene" aria-hidden="true">
+      <motion.div className="kiq-sky" style={{ y }}>
         <Image
           src="/images/kinesisiq/toronto.webp"
           alt=""
@@ -12,10 +24,7 @@ export function Skyline() {
           sizes="100vw"
           unoptimized
         />
-        <svg
-          viewBox="0 0 1774 887"
-          preserveAspectRatio="none"
-        >
+        <svg viewBox="0 0 1774 887" preserveAspectRatio="none">
           <circle className="kiq-beacon" cx="1405" cy="92" r="5" />
           <path
             pathLength="100"
@@ -30,7 +39,7 @@ export function Skyline() {
             d="M747 598 C1100 602 985 442 1190 480 S1663 247 1774 122"
           />
         </svg>
-      </div>
+      </motion.div>
     </div>
   );
 }

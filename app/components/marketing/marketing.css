@@ -44,9 +44,9 @@
 .kiq-hero .kiq-deck { margin-top: 31px; max-width: 48vw; }
 .kiq-hero p:not(.kiq-deck) { max-width: min(41vw, 545px); font-size: clamp(17px, 1.36vw, 21px); margin-top: 14px; line-height: 1.55; }
 .kiq-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 38px; }
-.kiq-scene { position: absolute; inset: 0; }
+.kiq-scene { position: absolute; inset: 0; pointer-events: none; }
 .kiq-sky { position: absolute; inset: 0 0 0 auto; width: max(100%, 165vh); max-width: 124%; height: 100%; }
-.kiq-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #060e1c 0%, #060e1ce8 6%, transparent 25%), linear-gradient(90deg,#060e1c 4%,#060e1ceb 32%,#060e1c99 48%,transparent 67%); }
+.kiq-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #060e1c 0%, #060e1ce8 6%, transparent 25%), linear-gradient(90deg,#060e1c 4%,#060e1ceb 32%,#060e1c99 48%,transparent 67%); }
 .kiq-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
 .kiq-sky path { stroke: #fff3bf; stroke-width: 2; stroke-linecap: round; stroke-dasharray: .24 22; filter: drop-shadow(0 0 5px #ffae45); animation: kiq-flow 5s linear infinite; }
 .kiq-sky path:nth-of-type(2) { animation-duration: 4s; }
@@ -144,7 +144,7 @@ aside.kiq-quote { display: block; }
   .kiq-nav a { padding-block: 14px; border-top: 1px solid var(--line); font-size: 17px; }
   .kiq-footer-row:first-child, .kiq-close .kiq-wrap { flex-direction: column; align-items: start; }
   .kiq-footer nav { flex-wrap: wrap; }
-  .kiq-sky::after { background: linear-gradient(0deg,#060e1c 0%, transparent 28%), linear-gradient(90deg,#060e1c 15%, #060e1cde 49%, transparent 74%); }
+  .kiq-scene::after { background: linear-gradient(0deg,#060e1c 0%, transparent 28%), linear-gradient(90deg,#060e1c 15%, #060e1cde 49%, transparent 74%); }
 }
 @media (max-width: 800px) {
   .kiq-split, .kiq-quote, .kiq-field, .kiq-columns { grid-template-columns: 100%; gap: 36px; }
@@ -159,7 +159,7 @@ aside.kiq-quote { display: block; }
   .kiq-hero .kiq-deck, .kiq-hero p:not(.kiq-deck) { max-width: 535px; }
   .kiq-scene { position: relative; width: 100%; height: min(77vw, 474px); margin-top: -15px; }
   .kiq-sky { width: 165%; max-width: none; }
-  .kiq-sky::after { background: linear-gradient(180deg,#020b19,transparent 10%,transparent 64%, #060e1cf0 97%, #060e1c); }
+  .kiq-scene::after { background: linear-gradient(180deg,#020b19,transparent 10%,transparent 64%, #060e1cf0 97%, #060e1c); }
   .kiq-statement h2 { font-size: clamp(33px, 6.6vw, 53px); }
   .kiq-quote { gap: 20px; }
 }
@@ -193,6 +193,7 @@ aside.kiq-quote { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.kiq) { scroll-behavior: auto; }
+  .kiq-sky { transform: none !important; }
   .kiq-sky svg { display: none; }
   .kiq *, .kiq-photo:hover img { transition: none; transform: none; }
 }
