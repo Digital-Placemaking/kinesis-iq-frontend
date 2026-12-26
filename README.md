@@ -508,25 +508,25 @@ This approach maintains a single routing structure while supporting both access 
   - Includes Vercel Analytics
   - Provides HTML structure for all pages
   - Wraps content with `PublicLayout` which conditionally renders Navbar/Footer for public pages
-- `app/page.tsx` - Public landing page with hero section, value proposition, and testimonials
+- `app/page.tsx` - Public landing page with the platform overview, enterprise applications and fieldwork
 - `proxy.ts` - Middleware for request handling, authentication, tenant resolution, and routing
 - `next.config.ts` - Next.js configuration
 
 ### Public-Facing Website Pages
 
-- `app/page.tsx` - Landing page with animated network visualization and rotating value messages
+- `app/page.tsx` - Landing page with an animated Toronto skyline and the KinesisIQ + Aporia architecture
 - `app/how-it-works/page.tsx` - Platform explanation and workflow visualization
 - `app/demo/reporting/page.tsx` - Interactive demo dashboard with mock data showcasing current capabilities
 - `app/about-us/page.tsx` - About page
 - `app/contact/page.tsx` - Contact form
-- `app/components/Navbar.tsx` - Global navigation with hide-on-scroll behavior
+- `app/components/Navbar.tsx` - Sticky public navigation with a mobile menu
 - `app/components/Footer.tsx` - Site-wide footer
-- `app/components/SequentialNetworkVisual.tsx` - Animated network visualization component
+- `app/components/marketing/` - Shared public content, illustrations, scenario and styles
 - `app/demo/reporting/components/` - Demo dashboard components (charts, cards, carousels)
 - `app/demo/reporting/mock-data.ts` - Mock data for demo dashboard
 - `app/demo/reporting/types.ts` - TypeScript types for demo components
 
-**Note**: The public website uses a dark theme with orange (`#f16609`) and navy (`#23137f`) accent colors. Copy uses "Early Signals" and "Emerging Patterns" terminology to position current features as inputs to future intelligence layers. See `PUBLIC_WEBSITE.md` for detailed documentation on the public-facing pages.
+See [the public website guide](PUBLIC_WEBSITE.md) for content sources, design conventions and local checks.
 
 ### Tenant-Facing Pages
 
@@ -702,4 +702,4 @@ This approach maintains a single routing structure while supporting both access 
 
 ## License
 
-Copyright © 2025 KinesisIQ by Digital Placemaking. All rights reserved.
+Copyright © 2025 KinesisIQ Inc. All rights reserved.
