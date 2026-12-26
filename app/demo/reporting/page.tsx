@@ -86,7 +86,7 @@ export default function ReportingDemoPage() {
                   aria-label="KinesisIQ Home"
                 >
                   <img
-                    src="/KiQ Quantum Logo Final Black Circle Transparent.png"
+                    src="/images/kinesisiq/mark.png"
                     alt="KinesisIQ"
                     className="h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 object-contain drop-shadow-lg"
                   />
@@ -652,7 +652,7 @@ export default function ReportingDemoPage() {
                     size="lg"
                     className="border-zinc-700 text-zinc-300 hover:bg-zinc-800 transition-all"
                   >
-                    <Link href="/#what-is-kinesisiq">Learn More</Link>
+                    <Link href="/#platform">Learn More</Link>
                   </Button>
                 </motion.div>
               </motion.div>

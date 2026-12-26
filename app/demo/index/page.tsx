@@ -1,8 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Navbar from "@/app/components/Navbar";
-import Footer from "@/app/components/Footer";
 import {
   Card,
   CardContent,
@@ -23,7 +21,6 @@ import { Smartphone, BarChart3, ArrowRight } from "lucide-react";
 export default function DemoIndexPage() {
   return (
     <div className="min-h-screen bg-zinc-950">
-      <Navbar />
 
       {/* Hero Section */}
       <motion.section
@@ -196,7 +193,6 @@ export default function DemoIndexPage() {
         </div>
       </section>
 
-      <Footer />
     </div>
   );
 }
