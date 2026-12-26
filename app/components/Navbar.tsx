@@ -60,7 +60,7 @@ export default function Navbar() {
         </nav>
         <Link
           href="/contact?interest=demo"
-          className="kiq-button kiq-outline"
+          className="kiq-button"
           onClick={() => setOpen(false)}
         >
           Request a Demo

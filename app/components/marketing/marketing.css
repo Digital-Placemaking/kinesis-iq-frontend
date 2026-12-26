@@ -25,10 +25,10 @@
 .kiq-menu { display: none; }
 .kiq-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  color: #080f1e; background: var(--gold); border: 1px solid transparent; border-radius: 5px;
+  color: #080f1e; background: var(--text-accent); border: 1px solid transparent; border-radius: 5px;
   padding: 0 23px; min-height: 56px; font-size: 16px; font-weight: 550; letter-spacing: -.025em;
 }
-.kiq-button:hover { background: #ffe0ab; }
+.kiq-button:hover { background: color-mix(in srgb, var(--text-accent) 80%, white); }
 .kiq-outline { color: #fff; border-color: #d8e2f1a8; background: #040e1c55; }
 .kiq-outline:hover { background: #ffffff14; border-color: white; }
 .kiq-bar .kiq-button { min-height: 45px; padding-inline: 20px; font-size: 15px; }
@@ -241,6 +241,7 @@ aside.kiq-quote { display: block; }
 }
 @media (max-width: 365px) {
   .kiq-bar .kiq-brand small { display: none; }
+  .kiq-bar .kiq-button { padding-inline: 6px; }
   .kiq-hero .kiq-button { padding-inline: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
