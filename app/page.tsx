@@ -8,7 +8,7 @@ import {
   Fieldwork,
 } from "./components/marketing/Content";
 import { Enterprise } from "./components/marketing/Enterprise";
-import { Example } from "./components/marketing/Example";
+import { IntelligenceFlow } from "./components/marketing/IntelligenceFlow";
 import { HeroLogos } from "./components/marketing/Brand";
 import { Skyline } from "./components/marketing/Skyline";
 
@@ -73,7 +73,7 @@ export default function HomePage() {
         </div>
         <Architecture />
       </section>
-      <Example />
+      <IntelligenceFlow />
       <section className="kiq-statement">
         <div className="kiq-wrap">
           <h2>

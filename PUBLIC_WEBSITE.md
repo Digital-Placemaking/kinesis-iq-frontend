@@ -20,7 +20,8 @@ The handout copy is edited for the web. Shared explanations appear once per page
 - `app/components/marketing/Brand.tsx` supplies the shared navigation list and KinesisIQ Inc. wordmark.
 - `Content.tsx` holds diagrams, native disclosure lists, Aporia, fieldwork and closing links. `Enterprise.tsx` is shared between Home and How It Works.
 - `Skyline.tsx` draws moving lights over the Toronto illustration. The skyline and its looping lights move together at three quarters of the foreground scroll speed as the hero leaves the screen. Reduced motion disables both effects.
-- `Example.tsx` contains the sample crossing data and evidence stages. Home and How It Works share the same four chapters at `#how`. The pinned canvas uses `signal-flow.ts` to move from three input streams through a distribution, clusters and possible paths to the trend supported by the evidence. Stage links work without animation. The crossing chart remains available as a second view.
+- `IntelligenceFlow.tsx` presents the same five stages at `#how` on Home and How It Works. The particle formations in `signal-flow.ts` illustrate events, measures, indicators, predictions and governed intelligence. The default walkthrough uses no sample dataset. The fallback for browsers without Canvas shows the same process.
+- `Example.tsx` contains the optional crossing chart and its sample data. It opens only in the transportation section on How It Works.
 - `marketing.css` scopes public typography and colour to KinesisIQ components. Use navy backgrounds, logo orange (`#f98600`) for text highlights and warm gold for button fills. The mobile menu starts at 980px and columns stack at 800px.
 - [Image sources and generation prompts](docs/art-direction.md) cover the artwork in `public/images/kinesisiq/`. The supplied diagrams open at their original resolution. Keep the adjacent text meaningful on its own.
 
@@ -32,6 +33,6 @@ Run `npm ci`, then `npm run dev`. Use `npm run build` for a production compile a
 
 1. At phone and desktop widths, visit all public routes. Check the logo, menu, section anchors, demo and return link.
 2. Check that the skyline lights continue moving past the five-second mark without a visible jump. Scroll down and back up to check the light trails stay aligned with the skyline. With reduced motion enabled, verify that the parallax and lights are both off.
-3. Open full-size diagrams and expand the application examples. Scroll through the four crossing stages in both directions, jump to individual chapters and switch between signal flow and crossing times. Check the pinned graphic on desktop and phone widths, including with reduced motion enabled.
+3. Open full-size diagrams and expand the application examples. Scroll through all five stages in both directions and try the chapter links. Check that the crossing chart appears only after opening the transportation example. Check the pinned graphic on desktop and phone widths, including with reduced motion enabled.
 4. Check both form modes and required fields. Use a configured test mailbox for delivery tests.
 5. Confirm that admin sign-in has no public navigation and the demo has only one header and footer.

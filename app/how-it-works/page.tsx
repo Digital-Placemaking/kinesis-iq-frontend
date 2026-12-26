@@ -1,4 +1,5 @@
-import { Example } from "../components/marketing/Example";
+import { CrossingExample } from "../components/marketing/Example";
+import { IntelligenceFlow } from "../components/marketing/IntelligenceFlow";
 import { ArrowDown } from "lucide-react";
 import {
   Applications,
@@ -119,13 +120,13 @@ export default function HowItWorks() {
               actions before execution. It checks for corroborating evidence and
               sets limits on what can proceed.
             </p>
-            <a className="kiq-textlink" href="#applications">
-              Explore applications <ArrowDown size={17} />
+            <a className="kiq-textlink" href="#how">
+              Follow the process <ArrowDown size={17} />
             </a>
           </div>
         </div>
       </section>
-      <Example />
+      <IntelligenceFlow />
       <section id="applications" className="kiq-band">
         <div className="kiq-wrap kiq-index">
           <nav aria-label="Applications">
@@ -164,6 +165,7 @@ export default function HowItWorks() {
             <Applications rows={sector.rows} />
           </div>
           <p className="kiq-note">{sector.validation}</p>
+          {sector.id === "transportation" && <CrossingExample />}
         </section>
       ))}
       <Enterprise />

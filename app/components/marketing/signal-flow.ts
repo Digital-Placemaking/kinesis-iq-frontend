@@ -17,9 +17,11 @@ function particle(index: number) {
   const dy = r * Math.sin(theta);
   const x = 0.07 + 0.86 * a;
   const noise = Math.sin(index * 525.1);
+  // Group the same events into time windows before looking for correlations.
+  const bin = Math.floor(a * 14);
+  const magnitude = 0.45 + 0.14 * Math.cos(bin) + 0.19 * Math.sin(bin * 0.6);
   const targets = [
-    // A typical distribution, clusters, possible trajectories, then the supported trend.
-    [0.5 + 0.36 * dx, 0.5 + 0.45 * dy],
+    [0.08 + bin * 0.064 + (b - 0.5) * 0.045, 0.85 - magnitude * r * r],
     [
       0.5 + 0.295 * Math.cos(angle) + 0.135 * dx,
       0.5 + 0.31 * Math.sin(angle) + 0.155 * dy,
@@ -32,7 +34,10 @@ function particle(index: number) {
         (group - 2) * a * a * 0.11 +
         0.045 * noise,
     ],
-    [x, 0.69 - 0.5 * a + 0.078 * Math.sin(10 * a) + 0.17 * noise * (1 - a)],
+    // Keep uncorroborated signals apart from the supported trajectory.
+    group === 2
+      ? [0.24 + 0.52 * a, 0.87 + 0.045 * noise]
+      : [x, 0.63 - 0.42 * a + 0.07 * Math.sin(10 * a) + 0.13 * noise * (1 - a)],
   ];
   return { a, b, group, targets, x: 0, y: 0, last: 0 };
 }
@@ -80,6 +85,7 @@ export function createFlow(canvas: HTMLCanvasElement) {
         colour = colours[i % 3];
       } else {
         const target = dot.targets[phase - 1];
+        if (phase === 4 && group === 2) fade = 0.55;
         dot.x +=
           (target[0] + 0.007 * Math.cos(time * 0.55 + a * 7) - dot.x) * blend;
         dot.y +=

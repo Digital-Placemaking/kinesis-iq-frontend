@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChartNoAxesCombined, Waves } from "lucide-react";
-import { createFlow } from "./signal-flow";
+import { useState } from "react";
+import { Plus } from "lucide-react";
 
 const steps = [
   {
@@ -43,174 +42,54 @@ const steps = [
   },
 ];
 
-export function Example() {
-  const chapters = useRef<HTMLDivElement>(null);
-  const visual = useRef<HTMLElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+export function CrossingExample() {
+  const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  const [showTimes, setShowTimes] = useState(false);
-  const [noCanvas, setNoCanvas] = useState(false);
-  const chart = showTimes || noCanvas;
-
-  useEffect(() => {
-    const panel = visual.current!;
-    const surface = canvas.current!;
-    const sections = Array.from(chapters.current!.children);
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const stacked = window.matchMedia(
-      "(max-width: 900px) and (min-height: 531px)",
-    );
-    const draw = chart ? null : createFlow(surface);
-    let visible = false;
-    let frame = 0;
-    let lastTime = 0;
-    let phase = 0;
-    let active = -1;
-    let clock = 0;
-
-    function updateStage() {
-      // Keep the reading line just below the pinned figure on phones.
-      const line = stacked.matches
-        ? 71 + panel.offsetHeight + 85
-        : window.innerHeight / 2 + 40;
-      const bounds = sections.map((section) => section.getBoundingClientRect());
-      const current = Math.max(
-        0,
-        bounds.filter((box) => box.top <= line).length - 1,
-      );
-      if (current !== active) {
-        active = current;
-        setIndex(current);
-      }
-      // Move from clusters to possible paths midway through the forecast.
-      const forecast = bounds[2];
-      const next =
-        current === 3
-          ? 4
-          : current === 2 && line > forecast.top + forecast.height * 0.45
-            ? 3
-            : current;
-      if (next !== phase) {
-        phase = next;
-        if (reduced.matches) draw?.(phase, 0, true);
-      }
-    }
-
-    function animate(now: number) {
-      if (now - lastTime >= 32) {
-        clock += Math.min(80, now - lastTime) / 1000;
-        lastTime = now;
-        draw?.(phase, clock, false);
-      }
-      frame = requestAnimationFrame(animate);
-    }
-
-    function sync() {
-      cancelAnimationFrame(frame);
-      if (!visible) return;
-      updateStage();
-      if (chart || !draw) return;
-      const ratio = Math.min(2, window.devicePixelRatio);
-      surface.width = Math.round(surface.clientWidth * ratio);
-      surface.height = Math.round(surface.clientHeight * ratio);
-      draw(phase, clock, true);
-      if (!reduced.matches) frame = requestAnimationFrame(animate);
-    }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (!draw && !chart) setNoCanvas(true);
-      sync();
-    });
-    const resize = new ResizeObserver(sync);
-    const onScroll = () => {
-      if (visible) updateStage();
-    };
-    observer.observe(panel);
-    resize.observe(panel);
-    resize.observe(chapters.current!);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", sync);
-    reduced.addEventListener("change", sync);
-    return () => {
-      observer.disconnect();
-      resize.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", sync);
-      reduced.removeEventListener("change", sync);
-      cancelAnimationFrame(frame);
-    };
-  }, [chart]);
+  const step = steps[index];
 
   return (
-    <section className="kiq-workflow" id="how" aria-labelledby="how-title">
-      <div className="kiq-wrap kiq-section">
-        <h2 id="how-title">
-          How it <em>works.</em>
-        </h2>
-        <p>
-          Should operators divert traffic when crossing times rise? Follow the
-          signals from a busy border crossing through KinesisIQ’s forecast and
-          Aporia’s evidence check.
-        </p>
-        <div className="kiq-story">
-          <figure className="kiq-formation" ref={visual}>
-            <div className="kiq-plot">
-              <canvas ref={canvas} aria-hidden="true" hidden={chart} />
-              {chart && (
-                <>
-                  <CrossingChart index={index} />
-                  <div className="kiq-chart-note">{steps[index].note}</div>
-                </>
-              )}
+    <details
+      className="kiq-crossing kiq-rows"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>
+        Explore a border crossing example <Plus size={20} aria-hidden="true" />
+      </summary>
+      {open && (
+        <div className="kiq-split">
+          <div>
+            <h3>Should operators divert traffic?</h3>
+            <div
+              className="kiq-crossing-steps"
+              role="group"
+              aria-label="Example stage"
+            >
+              {steps.map(({ id, name }, i) => (
+                <button
+                  type="button"
+                  key={id}
+                  aria-pressed={index === i}
+                  onClick={() => setIndex(i)}
+                >
+                  {name}
+                </button>
+              ))}
             </div>
-            <figcaption>
-              <nav className="kiq-steps" aria-label="Jump to a stage">
-                {steps.map(({ id, name }, i) => (
-                  <a
-                    key={id}
-                    href={"#" + id}
-                    aria-current={index === i ? "step" : undefined}
-                  >
-                    {name}
-                  </a>
-                ))}
-              </nav>
-              <div className="kiq-plot-caption">
-                <span>Sample data</span>
-                {!noCanvas && (
-                  <button type="button" onClick={() => setShowTimes(!chart)}>
-                    {chart ? (
-                      <Waves size={16} />
-                    ) : (
-                      <ChartNoAxesCombined size={16} />
-                    )}
-                    {chart ? "View signal flow" : "View crossing times"}
-                  </button>
-                )}
-              </div>
+            <div aria-live="polite">
+              <h4>{step.heading}</h4>
+              <p>{step.copy}</p>
+              <p>{step.detail}</p>
+            </div>
+          </div>
+          <figure className="kiq-plot">
+            <CrossingChart index={index} />
+            <figcaption className="kiq-chart-note">
+              Sample data · {step.note}
             </figcaption>
           </figure>
-          <div className="kiq-chapters" ref={chapters}>
-            {steps.map((step, i) => (
-              <section
-                id={step.id}
-                key={step.id}
-                tabIndex={-1}
-                aria-label={step.name}
-              >
-                <span className="kiq-number" aria-hidden="true">
-                  0{i + 1}
-                </span>
-                <h3>{step.heading}</h3>
-                <p>{step.copy}</p>
-                <p>{step.detail}</p>
-              </section>
-            ))}
-          </div>
         </div>
-      </div>
-    </section>
+      )}
+    </details>
   );
 }
 

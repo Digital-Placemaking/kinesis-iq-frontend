@@ -206,7 +206,7 @@ aside.kiq-quote { display: block; }
   .kiq *, .kiq-photo:hover img { transition: none; transform: none; }
 }
 
-/* The crossing scenario always uses illustrative data. */
+/* Shared intelligence workflow on Home and How It Works. */
 .kiq-workflow {
   background: radial-gradient(ellipse 48% 78% at 74% 50%, #0e2942, transparent), #071320;
   border-top: 1px solid var(--line);
@@ -249,7 +249,7 @@ aside.kiq-quote { display: block; }
 .kiq-plot { height: var(--plot-height); }
 .kiq-plot canvas, .kiq-plot svg { width: 100%; height: 100%; }
 .kiq-plot svg text { fill: var(--soft); font: 16px var(--font-geist-mono), monospace; }
-.kiq-formation .kiq-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.kiq-formation .kiq-steps { display: grid; grid-template-columns: .8fr 1fr 1fr 1.1fr 1.15fr; gap: 6px; }
 .kiq-steps a {
   padding: 13px 0;
   border-top: 1px solid #ffffff50;
@@ -260,10 +260,10 @@ aside.kiq-quote { display: block; }
   letter-spacing: -.02em;
 }
 .kiq-steps a[aria-current], .kiq-steps a:hover { border-color: var(--text-accent); color: var(--text-accent); }
-.kiq-plot-caption, .kiq-plot-caption button { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.kiq-plot-caption { justify-content: center; gap: 20px; color: #adbed2; }
-.kiq-plot-caption button { color: var(--soft); padding-block: 8px; }
-.kiq-plot-caption button:hover { color: var(--text-accent); }
+.kiq-plot-caption { color: var(--soft); font-size: 15px; text-align: center; min-height: 3.1em; text-wrap: balance; }
+.kiq-step-number { display: none; color: var(--text-accent); }
+.kiq-flow-fallback { height: 100%; display: grid; align-content: space-evenly; text-align: center; color: var(--soft); }
+.kiq-flow-fallback [data-active="true"] { color: var(--text-accent); font-weight: 600; }
 
 @media (max-width: 900px) and (min-height: 531px) {
   .kiq-workflow { background: #081828; }
@@ -295,15 +295,34 @@ aside.kiq-quote { display: block; }
 @media (max-width: 900px) {
   .kiq-formation .kiq-steps { gap: 3px; }
   .kiq-steps a { font-size: clamp(12px, 3.6vw, 14px); padding-block: 10px; }
-  .kiq-plot-caption, .kiq-plot-caption button { font-size: 13px; }
-  .kiq-plot-caption { gap: 12px; flex-wrap: wrap; }
+  .kiq-plot-caption { font-size: 14px; }
   .kiq-plot svg text { font-size: 19px; }
+}
+@media (max-width: 530px), (max-height: 530px) and (max-width: 900px) {
+  .kiq-formation .kiq-steps { grid-template-columns: repeat(5, 1fr); }
+  .kiq-step-number { display: inline; }
+  .kiq-steps .kiq-step-number { color: inherit; font-family: var(--font-geist-mono), monospace; }
+  .kiq-steps a { font-size: 14px; }
+  .kiq-step-name { display: none; }
 }
 @media (max-width: 650px) and (max-height: 530px) {
   .kiq-story { display: block; }
   .kiq-formation { position: static; }
 }
-.kiq-plot:has(svg) { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+
+/* Keep the illustrative data separate from the default process. */
+.kiq-crossing { margin-top: 44px; border-bottom: 1px solid var(--line); }
+.kiq-crossing[open] summary { color: var(--text-accent); }
+.kiq-crossing[open] summary svg { transform: rotate(45deg); }
+.kiq-crossing .kiq-split { padding-block: 18px 36px; }
+.kiq-crossing .kiq-plot { height: auto; }
+.kiq-crossing .kiq-plot svg { display: block; height: auto; }
+.kiq-crossing-steps { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 18px 0 24px; }
+.kiq-crossing-steps button { color: var(--soft); border-bottom: 1px solid var(--line); padding: 10px 0; font-size: 14px; }
+.kiq-crossing-steps button[aria-pressed="true"], .kiq-crossing-steps button:hover { color: var(--text-accent); border-color: currentColor; }
+.kiq-crossing h4 { font-size: 20px; font-weight: 500; }
+.kiq-crossing p { margin: 14px 0 0; }
+
 .kiq-chart-note { font-size: 14px; color: var(--soft); text-align: center; padding-bottom: 10px; }
 .kiq-quote p + p { margin-top: 20px; }
 .kiq-skip { position: absolute; top: -10rem; color: var(--ink); background: var(--gold); border-radius: 4px; padding: 12px 20px; }
