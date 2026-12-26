@@ -19,7 +19,7 @@ The handout copy is edited for the web. Shared explanations appear once per page
 - `app/components/PublicLayout.tsx` selects the public routes. Tenant and admin screens manage their own chrome. Several include the shared footer directly.
 - `app/components/marketing/Brand.tsx` supplies the shared navigation list and KinesisIQ Inc. wordmark.
 - `Content.tsx` holds diagrams, native disclosure lists, Aporia, fieldwork and closing links. `Enterprise.tsx` is shared between Home and How It Works.
-- `Skyline.tsx` draws moving lights over the Toronto illustration. The skyline and its looping lights move together at three quarters of the foreground scroll speed as the hero leaves the screen. Reduced motion disables both effects.
+- `Skyline.tsx` draws moving lights over the Toronto illustration. The skyline and its looping lights move at 60% of the foreground scroll speed, with a subtle zoom and mouse parallax. The artwork recentres when the mouse leaves the hero. Reduced motion disables the background movement and lights.
 - `IntelligenceFlow.tsx` presents the same five stages at `#how` on Home and How It Works. The particle formations in `signal-flow.ts` illustrate events, measures, indicators, predictions and governed intelligence. The default walkthrough uses no sample dataset. The fallback for browsers without Canvas shows the same process.
 - `Example.tsx` contains the optional crossing chart and its sample data. It opens only in the transportation section on How It Works.
 - `marketing.css` scopes public typography and colour to KinesisIQ components. Use navy backgrounds, logo orange (`#f98600`) for text highlights and warm gold for button fills. The mobile menu starts at 980px and columns stack at 800px.

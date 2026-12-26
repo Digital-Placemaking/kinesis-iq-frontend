@@ -1,21 +1,59 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef } from "react";
+
+const drift = { stiffness: 95, damping: 22 };
 
 export function Skyline() {
   const scene = useRef<HTMLDivElement>(null);
   // Measure the stationary frame so moving the artwork cannot change its scroll progress.
-  const { scrollYProgress } = useScroll({
+  const { scrollY, scrollYProgress } = useScroll({
     target: scene,
     offset: ["start 80px", "end 80px"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+  // A little overscan keeps the edges covered throughout the pointer drift.
+  const x = useSpring(0, drift);
+  const tilt = useSpring(0, drift);
+  const y = useTransform(() => `${scrollYProgress.get() * 40 + tilt.get()}%`);
+  const scale = useTransform(scrollY, [0, 800], [1.045, 1.12]);
+
+  useEffect(() => {
+    const hero = scene.current?.closest<HTMLElement>(".kiq-hero");
+    if (!hero) return;
+
+    const enabled = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+
+    function move(event: PointerEvent) {
+      if (!enabled.matches || event.pointerType !== "mouse") return;
+      const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+      const dx = (event.clientX - rect.left) / rect.width - 0.5;
+      const dy = (event.clientY - rect.top) / rect.height - 0.5;
+      x.set(-dx * Math.min(48, rect.width * 0.035));
+      tilt.set(-dy * 3);
+    }
+
+    function centre() {
+      x.set(0);
+      tilt.set(0);
+    }
+
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerleave", centre);
+    enabled.addEventListener("change", centre);
+    return () => {
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", centre);
+      enabled.removeEventListener("change", centre);
+    };
+  }, [x, tilt]);
 
   return (
     <div ref={scene} className="kiq-scene" aria-hidden="true">
-      <motion.div className="kiq-sky" style={{ y }}>
+      <motion.div className="kiq-sky" style={{ x, y, scale }}>
         <Image
           src="/images/kinesisiq/toronto.webp"
           alt=""
