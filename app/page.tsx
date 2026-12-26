@@ -9,6 +9,7 @@ import {
 } from "./components/marketing/Content";
 import { Enterprise } from "./components/marketing/Enterprise";
 import { Example } from "./components/marketing/Example";
+import { HeroLogos } from "./components/marketing/Brand";
 import { Skyline } from "./components/marketing/Skyline";
 
 export const metadata = {
@@ -21,6 +22,7 @@ export default function HomePage() {
       <AuthCallbackHandler />
       <section className="kiq-hero">
         <div className="kiq-wrap kiq-intro">
+          <HeroLogos />
           <h1>
             Governed Predictive
             <br />

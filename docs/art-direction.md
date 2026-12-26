@@ -1,5 +1,7 @@
 # KinesisIQ Inc. image sources
 
+The hero uses `kinesisiq.webp` from the supplied Kinesis IQ Logo PNG and `aporia.jpg` from KinesisIQ Home Page.docx. The SVG in `Brand.tsx` frames the two wordmarks together.
+
 The four illustrations in `public/images/kinesisiq/` were created with the built-in Imagegen tool and encoded as WebP. The scenes are illustrative. Do not present them as photographs of pilot sites. The JPEG architecture diagrams come from the supplied briefs and handouts. The PNG brand assets and browser icons use the two supplied KinesisIQ marks.
 
 ## Generation prompts

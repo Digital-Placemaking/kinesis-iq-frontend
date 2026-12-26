@@ -38,8 +38,16 @@
 .kiq p { color: var(--soft); font-size: clamp(16px, 1.28vw, 20px); letter-spacing: -.013em; line-height: 1.65; max-width: 64ch; margin-top: 21px; text-wrap: pretty; }
 .kiq .kiq-deck { font-size: clamp(20px, 1.68vw, 28px); color: white; font-weight: 450; line-height: 1.4; letter-spacing: -.03em; }
 .kiq-hero { position: relative; display: grid; align-items: center; isolation: isolate; min-height: clamp(670px, calc(100svh - 81px), 960px); background: #020b19; overflow: hidden; }
-.kiq-intro { padding: 80px 0; z-index: 1; }
+.kiq-intro { padding: 56px 0; z-index: 1; }
 .kiq-intro > * { width: fit-content; }
+.kiq-intro .kiq-hero-logos {
+  display: block;
+  width: min(100%, clamp(265px, 25vw, 378px));
+  height: auto;
+  margin: 0 0 clamp(20px, 2vw, 32px) -.3rem;
+  color: var(--soft);
+  mix-blend-mode: screen;
+}
 .kiq-hero h1 { font-size: clamp(56px, 5.85vw, 96px); line-height: 1.01; }
 .kiq-hero .kiq-deck { margin-top: 31px; max-width: 48vw; }
 .kiq-hero p:not(.kiq-deck) { max-width: min(41vw, 545px); font-size: clamp(17px, 1.36vw, 21px); margin-top: 14px; line-height: 1.55; }
@@ -173,7 +181,7 @@ aside.kiq-quote { display: block; }
   .kiq-hero h1 em { display: block; }
   .kiq-hero .kiq-deck { margin-top: 23px; }
   .kiq-hero p:not(.kiq-deck) { font-size: 16px; }
-  .kiq-intro { padding-top: 42px; }
+  .kiq-intro { padding-top: 30px; }
   .kiq-actions { gap: 10px; margin-top: 28px; }
   .kiq-hero .kiq-button { font-size: clamp(12px, 3.55vw, 15px); min-height: 49px; padding-inline: 13px; gap: 7px; }
   .kiq-hero .kiq-outline svg { width: 14px; }
