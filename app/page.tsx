@@ -52,7 +52,7 @@ export default function HomePage() {
             <Link className="kiq-button" href="#platform">
               Explore the Platform
             </Link>
-            <Link className="kiq-button kiq-outline" href="/demo/reporting">
+            <Link className="kiq-button kiq-outline" href="/demo/business-sentiment">
               View Live Demo
             </Link>
           </div>

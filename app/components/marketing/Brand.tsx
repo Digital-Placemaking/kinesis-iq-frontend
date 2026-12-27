@@ -5,7 +5,7 @@ export const navigation = [
   ["Platform", "/#platform"],
   ["How It Works", "/how-it-works"],
   ["Applications", "/how-it-works#applications"],
-  ["Demo", "/demo/reporting"],
+  ["Demo", "/demo/business-sentiment"],
   ["About", "/about-us"],
   ["Contact", "/contact"],
 ];
