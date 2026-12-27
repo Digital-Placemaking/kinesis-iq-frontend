@@ -17,6 +17,15 @@ The public pages explain governed predictive intelligence. KinesisIQ identifies 
 
 The handout copy is edited for the web. Shared explanations appear once per page. Keep evidence qualifications and the distinction between city open data, a paid pilot and academic research. Check pilot status and permission for attributed quotations before publishing changes.
 
+## Search visibility
+
+The public host is `https://www.kinesisiq.ca`. The separate workspace at `https://app.kinesisiq.ca/` directs visitors to their organization's sign-in link and stays out of the public sitemap.
+
+- Maintain titles, descriptions, social images and canonical paths in `lib/public-site.ts`. Each marketing page calls `publicMetadata`. Next.js generates `/sitemap.xml` from the same list and `/robots.txt` points to it.
+- Only canonical marketing paths belong in that list. Demo requests use the contact canonical. Active tenant landing pages retain their own indexing policy. The root layout defaults to `noindex` so new operational pages stay out of search.
+- Keep image descriptions in sync with the artwork. When replacing a linked diagram, preserve the original URL with a permanent redirect in `next.config.ts`.
+- After `npm run build`, start the preview with `npm run start -- --hostname 127.0.0.1 --port 3147`. In another terminal, run `node --test tests/seo.integration.mjs`. Set `SEO_TEST_ORIGIN` to test another preview or the deployed site. The expected canonical host stays the same.
+
 ## Components and design
 
 - `app/components/PublicLayout.tsx` selects the public routes. Tenant and admin screens manage their own chrome. Several include the shared footer directly.
