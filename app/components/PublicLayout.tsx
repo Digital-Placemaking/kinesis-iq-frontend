@@ -42,7 +42,8 @@ export default function PublicLayout({
   ];
 
   // Demo pages (all routes starting with /demo)
-  const isDemoPage = pathname.startsWith("/demo");
+  // The survey workspace has its own KinesisIQ navigation.
+  const isDemoPage = pathname.startsWith("/demo") && !/^\/demo\/business-sentiment\/?$/.test(pathname);
 
   // Check if this is a public marketing page
   const isPublicMarketingPage =
