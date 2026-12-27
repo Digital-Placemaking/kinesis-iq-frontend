@@ -11,6 +11,7 @@ The public pages explain governed predictive intelligence. KinesisIQ identifies 
 | `/how-it-works` | How It Works Page, Transportation with Architecture Diagram, Civic Predictive Intelligence and Predictive Enterprise Intelligence | Links to transportation, civic and enterprise use cases. The crossing scenario is illustrative. Its numbers are examples, independent of the Blue Water Bridge pilot. |
 | `/contact` | Existing contact workflow | The query string `?interest=demo` selects a demo request. Both forms call `submitContactForm`. |
 | `/demo/business-sentiment` | Simulated Toronto business survey | Primary demo from the header, footer and homepage. The survey has its own navigation. Responses added in the demo stay in memory. |
+| `/demo` | Mobile survey demo | Uses the shared survey card in demo mode. The sample coupon and answers stay in memory. |
 | `/demo/index` | All demos | Links to the business survey, mobile flow and reporting dashboard. |
 | `/demo/reporting` | Existing dashboard and sample data | Keep dashboard statistics separate from real deployments and research findings. The compact phone preview intentionally shows fewer charts. |
 
