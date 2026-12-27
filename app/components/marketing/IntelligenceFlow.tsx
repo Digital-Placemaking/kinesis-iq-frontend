@@ -144,7 +144,7 @@ export function IntelligenceFlow() {
         </h2>
         <p>
           KinesisIQ turns heterogeneous data into events, measures, indicators
-          and predictions. Aporia checks which conclusions the evidence supports
+          and signals. Aporia checks which conclusions the evidence supports
           so teams can act on governed intelligence.
         </p>
         <div className="kiq-story">
