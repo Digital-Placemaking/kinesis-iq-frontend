@@ -4,34 +4,29 @@ export function Enterprise() {
   return (
     <section id="enterprise" className="kiq-wrap kiq-section">
       <h2>
-        How is your business <em>changing?</em>
+        How can businesses <em>anticipate disruptions?</em>
       </h2>
       <div className="kiq-columns">
         <div>
           <p>
-            Enterprises continuously generate and receive signals across
-            operations, customers, markets, supply chains and the outside world.
-            Most can report what happened. Few can identify what is emerging or
-            assess whether the evidence behind a conclusion is sufficient to
-            support action.
+            A delay at one warehouse may look routine. If supplier lead times
+            also rise and orders start to pile up, a regional shortage may be
+            developing.
           </p>
           <p>
-            KinesisIQ connects these signals in real time. Together, KinesisIQ
-            and Aporia turn fragmented information into governed predictive
-            intelligence.
+            KinesisIQ connects orders, delivery schedules and inventory records
+            to forecast which sites may run short first.
           </p>
         </div>
         <div>
           <p>
-            Business intelligence and dashboards remain valuable for reporting,
-            monitoring and understanding performance. KinesisIQ addresses a
-            complementary question. What is changing across the system, and what
-            might it mean?
+            Before a team moves inventory, Aporia checks for other explanations.
+            A late stock count, for example, could make a well-supplied site
+            look empty.
           </p>
           <p>
-            A delay at one warehouse may look routine until you see the same
-            change in supplier lead times and customer orders. KinesisIQ
-            identifies how these patterns develop and what may happen next.
+            Teams can trace a forecast back to the records behind it and decide
+            whether to reroute a shipment or verify the count.
           </p>
           <DiagramLink file="comparison">
             Compare KinesisIQ with traditional BI
@@ -73,18 +68,13 @@ export function Enterprise() {
         </div>
       </div>
       <div className="kiq-quote">
-        <h3>From reactive reporting to earlier awareness</h3>
+        <h3>Which data should you connect first?</h3>
         <div>
           <p>
-            The question and operating environment determine which sources to
-            integrate and which indicators to track. KinesisIQ uses information
-            from existing systems and dashboards to identify emerging patterns,
-            trajectories, risks and opportunities across the organization.
-          </p>
-          <p>
-            With a shared view of changing conditions, teams can recognize risks
-            earlier, direct attention and resources where they matter most, and
-            adapt strategic and operational decisions as new evidence arrives.
+            Start with a decision your team makes regularly. To decide when to
+            reorder stock, compare sales, inventory and delivery times from
+            your existing systems. Choose indicators that give you enough time
+            to respond.
           </p>
         </div>
       </div>

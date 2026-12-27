@@ -177,7 +177,7 @@ aside.kiq-quote { display: block; }
 .kiq-testimonials figure { display: flex; flex-direction: column; align-items: start; }
 .kiq-testimonials svg { color: var(--text-accent); rotate: 180deg; margin-bottom: 20px; }
 .kiq-testimonials blockquote { font-size: clamp(18px, 1.5vw, 24px); line-height: 1.5; text-wrap: pretty; }
-.kiq-testimonials figure:first-child blockquote { font-size: clamp(32px, 3vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
+.kiq-testimonials figure:first-of-type blockquote { font-size: clamp(32px, 3vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
 .kiq-testimonials figcaption { margin-top: auto; padding-top: 28px; font-size: 15px; color: var(--soft); }
 .kiq-testimonials strong { display: block; color: white; font-size: 17px; font-weight: 600; }
 .kiq-testimonials + .kiq-map-credit { border-top: 1px solid var(--line); }
@@ -186,7 +186,8 @@ aside.kiq-quote { display: block; }
 .kiq-map-credit a:hover { color: var(--text-accent); }
 .kiq-footer { border-top: 1px solid var(--line); }
 .kiq-footer-row { padding-block: 52px; }
-.kiq-footer-row + .kiq-footer-row { border-top: 1px solid var(--line); padding-block: 26px; font-size: 13px; color: #acb9cc; }
+.kiq-footer-row + .kiq-footer-row { flex-wrap: wrap; gap: 16px; border-top: 1px solid var(--line); padding-block: 26px; font-size: 13px; color: #acb9cc; }
+.kiq-footer-row > span { margin-right: auto; }
 .kiq-missing { min-height: 70svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 55px 6%; }
 .kiq-missing img { margin-bottom: 25px; }
 .kiq-missing .kiq-button { margin-top: 32px; }

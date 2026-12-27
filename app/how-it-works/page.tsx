@@ -18,14 +18,14 @@ const sectors = [
   {
     id: "transportation",
     label: "Transportation and infrastructure",
-    question: "Where could a queue ",
-    emphasis: "form next?",
+    question: "Where could traffic ",
+    emphasis: "back up next?",
     intro:
       "A change in traffic volume tells only part of the story. KinesisIQ connects freight activity, asset conditions, incidents, weather, sensor feeds and operational events across teams and systems.",
     example:
       "If crossing times rise as a storm approaches, Aporia checks whether lane closures or gaps in sensor coverage could also explain the delay. Operators can investigate before changing how they route traffic.",
     validation:
-      "At Blue Water Bridge, a paid pilot is exploring how these signals can give operators earlier warning of pressure along a cross-border trade corridor.",
+      "The goal of the Blue Water Bridge pilot is to identify early warning signs of congestion along a cross-border trade corridor.",
     diagram: "corridor",
     link: "View the corridor architecture",
     rows: [
@@ -54,8 +54,8 @@ const sectors = [
   {
     id: "civic",
     label: "Civic predictive intelligence",
-    question: "Which neighbourhood needs ",
-    emphasis: "attention?",
+    question: "Where might city services need ",
+    emphasis: "more resources?",
     intro:
       "A 311 request can describe a single service concern. Nearby inspections, permits, infrastructure records and changes in travel patterns may reveal a broader shift. KinesisIQ connects those records with census data, surveys and environmental signals.",
     example:
@@ -98,19 +98,23 @@ export default function HowItWorks() {
     <main id="main" className="kiq">
       <section className="kiq-wrap kiq-section kiq-inner">
         <h1>
-          Governed Predictive <em>Intelligence.</em>
+          How KinesisIQ and <em>Aporia work</em>
         </h1>
-        <p className="kiq-deck">An end-to-end trusted AI decision stack.</p>
+        <p className="kiq-deck">
+          KinesisIQ connects data from different systems to predict changing
+          conditions. Aporia checks whether the evidence supports action.
+        </p>
         <div className="kiq-split kiq-use">
           <Architecture />
           <div>
             <h2>
-              Enterprise <em>Capabilities</em>
+              From raw data to <em>checked predictions</em>
             </h2>
             <p>
-              KinesisIQ converts raw signals into validated intelligence objects
-              that AI systems can use. It models how complex systems change over
-              time and forecasts the conditions they are likely to produce.
+              KinesisIQ organizes sensor readings, reports and records into
+              events. It measures how often they happen, how long they last and
+              where they occur. Changes in those measures can signal what may
+              happen next.
             </p>
             <p>
               Aporia validates AI-generated predictions, recommendations and
@@ -118,7 +122,7 @@ export default function HowItWorks() {
               sets limits on what can proceed.
             </p>
             <a className="kiq-textlink" href="#how">
-              Follow the process <ArrowDown size={17} />
+              Explore the five stages <ArrowDown size={17} />
             </a>
           </div>
         </div>

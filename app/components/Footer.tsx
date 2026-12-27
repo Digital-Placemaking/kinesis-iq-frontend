@@ -19,7 +19,8 @@ export default function Footer() {
           <span>
             © {new Date().getFullYear()} KinesisIQ Inc. All rights reserved.
           </span>
-          <Link href="/admin/login">Admin</Link>
+          <a href="https://app.kinesisiq.ca/">Workspace access</a>
+          <Link href="/admin/login">Admin sign-in</Link>
         </div>
       </div>
     </footer>

@@ -38,18 +38,19 @@ export default function About() {
       <section className="kiq-wrap kiq-section kiq-split kiq-inner">
         <div>
           <h1>
-            KinesisIQ <em>+ Aporia</em>
+            About <em>KinesisIQ Inc.</em>
           </h1>
-          <p className="kiq-deck">Governed Predictive Intelligence</p>
-          <p>An end-to-end stack for a safer and more trusted AI.</p>
+          <p className="kiq-deck">
+            We help teams spot changes early and decide when to act.
+          </p>
           <p>
-            At KinesisIQ Inc., we help people see what’s changing, understand
-            what’s emerging and anticipate what’s next. KinesisIQ connects
-            information across systems. Aporia evaluates whether the evidence
-            justifies the conclusions.
+            KinesisIQ Inc. builds tools for transportation operators, local
+            governments and businesses. KinesisIQ finds patterns across their
+            data and forecasts what may happen next. Aporia checks whether the
+            evidence supports each recommendation.
           </p>
           <Link className="kiq-textlink" href="/how-it-works">
-            How it works <ArrowRight size={18} />
+            How the platform works <ArrowRight size={18} />
           </Link>
         </div>
         <Photo scene="civic" priority />
@@ -57,7 +58,7 @@ export default function About() {
       <section className="kiq-band">
         <div className="kiq-wrap kiq-section">
           <h2>
-            What changes <em>first?</em>
+            What can a forecast <em>add to a report?</em>
           </h2>
           <div className="kiq-columns">
             <p>
@@ -72,6 +73,9 @@ export default function About() {
             </p>
           </div>
           <table className="kiq-table">
+            <caption className="sr-only">
+              Questions answered by traditional business intelligence and KinesisIQ
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Traditional BI</th>
@@ -102,7 +106,7 @@ export default function About() {
       <section className="kiq-wrap kiq-section kiq-split kiq-use">
         <div>
           <h2>
-            From data to <em>foresight.</em>
+            How a traffic delay <em>becomes a pattern.</em>
           </h2>
           <p>
             A single delay can be routine. When delays last longer, spread to
@@ -127,7 +131,7 @@ export default function About() {
             Where teams put predictions <em>to work.</em>
           </h2>
           <Link className="kiq-textlink" href="/how-it-works#applications">
-            Explore applications <ArrowRight size={18} />
+            Explore applications by sector <ArrowRight size={18} />
           </Link>
         </div>
         <Applications

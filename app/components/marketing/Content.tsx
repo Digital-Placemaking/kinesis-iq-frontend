@@ -4,7 +4,8 @@ import { ArrowRight, Maximize2, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { diagrams, scenes } from "@/lib/marketing-images";
 
-const columnSizes = "(max-width: 800px) 90vw, (max-width: 1150px) 43vw, (max-width: 1582px) 41vw, 648px";
+const columnSizes =
+  "(max-width: 800px) 90vw, (max-width: 1150px) 43vw, (max-width: 1582px) 41vw, 648px";
 
 export function Photo({
   scene,
@@ -62,7 +63,9 @@ export function Architecture() {
         <span className="sr-only">Open full diagram in a new tab</span>
       </a>
       <figcaption>
-        <DiagramLink file="architecture">View the KinesisIQ and Aporia architecture</DiagramLink>
+        <DiagramLink file="architecture">
+          View the KinesisIQ and Aporia architecture
+        </DiagramLink>
       </figcaption>
     </figure>
   );
@@ -149,25 +152,25 @@ export function Fieldwork() {
             early indicators of changing conditions.
           </p>
           <Link href="/how-it-works#civic" className="kiq-textlink">
-            Civic intelligence <ArrowRight size={17} />
+            How cities forecast service demand <ArrowRight size={17} />
           </Link>
         </article>
         <article>
           <Photo scene="transportation" />
           <h3>Blue Water Bridge</h3>
           <p>
-            A paid pilot through the Ontario Centre of Innovation’s Ontario
-            Vehicle Innovation Network applies KinesisIQ to changes in
+            The Ontario Centre of Innovation’s Ontario Vehicle Innovation
+            Network supported a paid KinesisIQ pilot to study changes in
             cross-border traffic and freight movement.
           </p>
           <Link href="/how-it-works#transportation" className="kiq-textlink">
-            Corridor operations <ArrowRight size={17} />
+            How operators anticipate traffic delays <ArrowRight size={17} />
           </Link>
         </article>
       </div>
       <aside className="kiq-quote">
         <p>
-          Aporia is part of two national research projects with Mitacs. An
+          Two national research projects with Mitacs have included Aporia. An
           international AI researcher reviewing the work wrote, “The project is
           highly likely to deliver substantial novelty and original
           contributions beyond the current state of the art.”

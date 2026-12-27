@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContactForm } from "./ContactForm";
 import { publicMetadata } from "@/lib/public-site";
 
@@ -20,15 +21,24 @@ export default async function ContactPage({
               </>
             ) : (
               <>
-                Get in <em>touch.</em>
+                Contact <em>KinesisIQ</em>
               </>
             )}
           </h1>
           <p>
             {demo
               ? "Tell us which decisions you’re working on. We’ll tailor a walkthrough of KinesisIQ and Aporia to your team."
-              : "What changes would you like to spot earlier? Tell us about your organization and the signals you work with."}
+              : "Ask about the platform or discuss a project. Tell us which changes you need to anticipate and what data your team uses."}
           </p>
+          {demo ? (
+            <Link href="/how-it-works#applications" className="kiq-textlink">
+              Browse use cases before your demo
+            </Link>
+          ) : (
+            <Link href="/contact?interest=demo" className="kiq-textlink">
+              Request a tailored demo
+            </Link>
+          )}
         </div>
         <ContactForm key={String(demo)} demo={demo} />
       </div>

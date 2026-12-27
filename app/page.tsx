@@ -42,22 +42,26 @@ export default function HomePage() {
         <div className="kiq-wrap kiq-intro">
           <HeroLogos />
           <h1>
-            Governed Predictive
+            Governed Predictive{" "}
             <br />
             <em>Intelligence.</em>
           </h1>
           <p className="kiq-deck">
-            An end-to-end stack for a safer and more trusted AI.
+            KinesisIQ turns operational data into predictions.
           </p>
           <p>
-            KinesisIQ turns messy data into AI-ready intelligence. Aporia
-            validates predictions and actions before execution.
+            Anticipate traffic delays, shifts in service demand and supply chain
+            risks. Aporia checks the evidence before your team acts.
           </p>
           <div className="kiq-actions">
             <Link className="kiq-button" href="#platform">
               Explore the Platform
             </Link>
-            <Link className="kiq-button kiq-outline" href="/demo/business-sentiment">
+            <Link
+              className="kiq-button kiq-outline"
+              href="/demo/business-sentiment"
+              aria-label="View Live Demo of the business sentiment survey"
+            >
               View Live Demo
             </Link>
           </div>
@@ -70,15 +74,14 @@ export default function HomePage() {
             What is <em>KinesisIQ?</em>
           </h2>
           <p>
-            Governed predictive intelligence brings AI security and forecasting
-            together. KinesisIQ prepares real-world data for AI models. Aporia
-            checks what those models propose before a decision reaches
-            operations.
+            KinesisIQ is a predictive intelligence platform for transportation
+            operators, municipal teams and businesses. It connects records from
+            different systems to forecast where conditions may change next.
           </p>
           <p>
-            KinesisIQ turns CCTV feeds, mobile and IoT signals, logs, telemetry
-            and enterprise records into standardized, validated intelligence
-            objects that models can interpret together.
+            A traffic camera, a sensor and an incident log can all describe the
+            same delay. KinesisIQ aligns those observations by time and place
+            so teams can see whether delays are spreading.
           </p>
           <p>
             Aporia independently checks predictions, recommendations and
@@ -86,7 +89,7 @@ export default function HomePage() {
             contradictions and stop unsupported actions before execution.
           </p>
           <Link href="#how" className="kiq-textlink">
-            How it works <ArrowRight size={18} />
+            Follow the five prediction stages <ArrowRight size={18} />
           </Link>
         </div>
         <Architecture />
@@ -95,9 +98,9 @@ export default function HomePage() {
       <section className="kiq-statement">
         <div className="kiq-wrap">
           <h2>
-            See what’s changing.
+            See what’s changing.{" "}
             <br />
-            Understand what’s emerging.
+            Understand what’s emerging.{" "}
             <br />
             <em>Anticipate what’s next.</em>
           </h2>
@@ -110,8 +113,11 @@ export default function HomePage() {
       <section
         id="testimonials"
         className="kiq-wrap kiq-testimonials"
-        aria-label="Testimonials"
+        aria-labelledby="testimonials-title"
       >
+        <h2 id="testimonials-title" className="sr-only">
+          Testimonials
+        </h2>
         {testimonials.map(({ text, author, role }) => (
           <figure key={author}>
             <Quote aria-hidden="true" size={32} fill="currentColor" />
