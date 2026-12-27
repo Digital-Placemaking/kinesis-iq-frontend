@@ -74,19 +74,27 @@ export default function HomePage() {
             What is <em>KinesisIQ?</em>
           </h2>
           <p>
-            KinesisIQ is a predictive intelligence platform for transportation
-            operators, municipal teams and businesses. It connects records from
-            different systems to forecast where conditions may change next.
+            <strong>Governed Predictive Intelligence</strong> is an end-to-end
+            architecture that secures the entire AI decision life cycle,
+            bridging the gap between chaotic real-world data and reliable
+            operational execution.
           </p>
           <p>
-            A traffic camera, a sensor and an incident log can all describe the
-            same delay. KinesisIQ aligns those observations by time and place
-            so teams can see whether delays are spreading.
+            At the input boundary, <strong>The machine learning architecture</strong>{" "}
+            functions as a structured intelligence transformation layer,
+            ingesting messy, heterogeneous signals from CCTV feeds, mobile
+            devices, and IoT sensors to logs, telemetry, and enterprise
+            databases and converting them into standardized, validated
+            intelligence objects that AI models can reliably parse and reason
+            over.
           </p>
           <p>
-            Aporia independently checks predictions, recommendations and
-            candidate actions against the underlying evidence. It can flag
-            contradictions and stop unsupported actions before execution.
+            Once AI models generate predictions, recommendations, or candidate
+            actions from that structured context, <strong>Aporia</strong> acts
+            as an external epistemic governance layer before execution,
+            validating, corroborating, constraining, and governing every output
+            so that bad inferences are stopped before they ever become
+            real-world decisions.
           </p>
           <Link href="#how" className="kiq-textlink">
             Follow the five prediction stages <ArrowRight size={18} />
