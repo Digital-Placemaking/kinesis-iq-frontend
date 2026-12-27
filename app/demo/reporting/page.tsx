@@ -142,6 +142,13 @@ export default function ReportingDemoPage() {
                 </motion.div>
                 <span> All data is anonymized and consent-aware</span>
               </motion.div>
+              <Link
+                href="/demo/business-sentiment"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-orange-400 hover:text-orange-300"
+              >
+                Explore the business sentiment demo
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
           </ScrollReveal>
         </div>
