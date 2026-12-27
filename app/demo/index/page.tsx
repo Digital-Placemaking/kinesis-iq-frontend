@@ -11,17 +11,21 @@ import {
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/app/components/ui/scroll-reveal";
 import Link from "next/link";
-import { Smartphone, BarChart3, ArrowRight } from "lucide-react";
+import {
+  Smartphone,
+  BarChart3,
+  ArrowRight,
+  MessagesSquare,
+} from "lucide-react";
 
 /**
  * Demo Index Page
- * Landing page for demo experiences - links to mobile flow and reporting demo
+ * Links to the business survey, mobile flow and reporting dashboard.
  * Enhanced with animations and modern design
  */
 export default function DemoIndexPage() {
   return (
     <div className="min-h-screen bg-zinc-950">
-
       {/* Hero Section */}
       <motion.section
         initial={{ opacity: 0 }}
@@ -54,7 +58,48 @@ export default function DemoIndexPage() {
       {/* Demo Options */}
       <section className="py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto grid gap-8 md:grid-cols-2">
+          <div className="max-w-6xl mx-auto grid gap-8 lg:grid-cols-3">
+            <ScrollReveal delay={0.05}>
+              <Card className="border-zinc-800 bg-zinc-900/50 hover:border-zinc-700">
+                <CardHeader>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="rounded-lg bg-orange-500/20 p-3">
+                      <MessagesSquare className="h-6 w-6 text-orange-400" />
+                    </div>
+                    <CardTitle className="text-white">
+                      Business Sentiment
+                    </CardTitle>
+                  </div>
+                  <CardDescription className="text-zinc-400">
+                    Explore how Toronto businesses feel about local conditions
+                    and their outlook for sales.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 text-sm text-zinc-300 mb-6">
+                    {[
+                      "Compare districts and sectors",
+                      "Trace indicators to survey feedback",
+                      "Add a simulated response",
+                    ].map((text) => (
+                      <li key={text}>
+                        <span className="text-orange-400 mr-2">•</span>
+                        {text}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button
+                    asChild
+                    className="w-full bg-orange-400 text-black hover:bg-orange-300"
+                  >
+                    <Link href="/demo/business-sentiment">
+                      View Sentiment Demo
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </ScrollReveal>
             {/* Mobile Flow Demo */}
             <ScrollReveal delay={0.1}>
               <motion.div
@@ -178,8 +223,7 @@ export default function DemoIndexPage() {
           <ScrollReveal delay={0.3}>
             <div className="mt-12 text-center">
               <p className="text-zinc-400 mb-4">
-                Both demos use simulated data to showcase KinesisIQ's
-                capabilities
+                These demos use simulated data to showcase KinesisIQ.
               </p>
               <Button
                 asChild
@@ -192,7 +236,6 @@ export default function DemoIndexPage() {
           </ScrollReveal>
         </div>
       </section>
-
     </div>
   );
 }
