@@ -15,7 +15,7 @@ import Footer from "./Footer";
  * - /how-it-works
  * - /about-us
  * - /contact
- * - /demo/* (demo pages)
+ * - /demo/* (except the standalone business sentiment survey)
  * - /not-found (404 page)
  *
  * Routes that DON'T get Navbar/Footer (they handle their own):
@@ -41,8 +41,9 @@ export default function PublicLayout({
     "/not-found",
   ];
 
-  // Demo pages (all routes starting with /demo)
-  const isDemoPage = pathname.startsWith("/demo");
+  // The business survey provides its own header, navigation and footer.
+  const isDemoPage =
+    pathname.startsWith("/demo") && !/^\/demo\/business-sentiment\/?$/.test(pathname);
 
   // Check if this is a public marketing page
   const isPublicMarketingPage =
