@@ -68,13 +68,17 @@ export function Enterprise() {
         </div>
       </div>
       <div className="kiq-quote">
-        <h3>Which data should you connect first?</h3>
+        <h3>What happens after you connect your data?</h3>
         <div>
           <p>
-            Start with a decision your team makes regularly. To decide when to
-            reorder stock, compare sales, inventory and delivery times from
-            your existing systems. Choose indicators that give you enough time
-            to respond.
+            All you need to do is connect your data sources. Our team brings
+            the data into KinesisIQ, defines what to measure and which changes
+            count as signals, and configures the analytical tools.
+          </p>
+          <p>
+            KinesisIQ uses those tools to compare signals across your datasets.
+            It reveals patterns that can stay hidden when you look at each
+            source on its own, giving your team time to respond.
           </p>
         </div>
       </div>
