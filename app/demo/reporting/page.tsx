@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -85,9 +86,11 @@ export default function ReportingDemoPage() {
                   className="flex items-center hover:opacity-80 transition-all duration-300 hover:scale-105"
                   aria-label="KinesisIQ Home"
                 >
-                  <img
-                    src="/images/kinesisiq/mark.png"
-                    alt="KinesisIQ"
+                  <Image
+                    width={96}
+                    height={96}
+                    src="/images/kinesisiq/kinesisiq-logo.png"
+                    alt=""
                     className="h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 object-contain drop-shadow-lg"
                   />
                 </Link>

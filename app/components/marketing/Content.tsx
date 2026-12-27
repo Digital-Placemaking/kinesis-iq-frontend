@@ -2,30 +2,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Maximize2, Plus } from "lucide-react";
 import type { ReactNode } from "react";
+import { diagrams, scenes } from "@/lib/marketing-images";
 
-const base = "/images/kinesisiq/";
+const columnSizes = "(max-width: 800px) 90vw, (max-width: 1150px) 43vw, (max-width: 1582px) 41vw, 648px";
 
 export function Photo({
   scene,
   priority = false,
 }: {
-  scene: "transportation" | "civic" | "enterprise";
+  scene: keyof typeof scenes;
   priority?: boolean;
 }) {
-  const descriptions = {
-    transportation:
-      "Freight trucks and cars crossing twin bridge spans at dusk",
-    civic: "Pedestrians crossing in front of a Toronto streetcar",
-    enterprise: "Aerial view of freight moving through a container terminal",
-  };
+  const { url, alt } = scenes[scene];
   return (
     <div className="kiq-photo">
       <Image
         fill
         priority={priority}
-        src={base + scene + ".webp"}
-        alt={descriptions[scene]}
-        sizes="(max-width: 800px) 100vw, 48vw"
+        src={url}
+        alt={alt}
+        sizes={columnSizes}
       />
     </div>
   );
@@ -35,13 +31,13 @@ export function DiagramLink({
   file,
   children,
 }: {
-  file: string;
+  file: keyof typeof diagrams;
   children: ReactNode;
 }) {
   return (
     <a
       className="kiq-textlink"
-      href={base + file + ".jpg"}
+      href={diagrams[file]}
       target="_blank"
       rel="noopener"
     >
@@ -55,17 +51,18 @@ export function DiagramLink({
 export function Architecture() {
   return (
     <figure className="kiq-architecture">
-      <a href={base + "architecture.jpg"} target="_blank" rel="noopener">
+      <a href={diagrams.architecture} target="_blank" rel="noopener">
         <Image
-          src={base + "architecture.jpg"}
+          src={diagrams.architecture}
           width={1376}
           height={768}
-          sizes="(max-width: 800px) 100vw, 55vw"
-          alt="Raw signals pass through KinesisIQ to AI models. Aporia checks the resulting predictions and actions before execution. Open full diagram in a new tab."
+          sizes={columnSizes}
+          alt="Raw signals pass through KinesisIQ to AI models. Aporia checks the resulting predictions and actions before execution."
         />
+        <span className="sr-only">Open full diagram in a new tab</span>
       </a>
       <figcaption>
-        <DiagramLink file="architecture">View full architecture</DiagramLink>
+        <DiagramLink file="architecture">View the KinesisIQ and Aporia architecture</DiagramLink>
       </figcaption>
     </figure>
   );

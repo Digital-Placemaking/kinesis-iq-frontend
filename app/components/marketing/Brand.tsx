@@ -13,7 +13,7 @@ export const navigation = [
 export function Brand() {
   return (
     <Link className="kiq-brand" href="/" aria-label="KinesisIQ Inc. home">
-      <Image src="/images/kinesisiq/mark.png" width={48} height={48} alt="" />
+      <Image src="/images/kinesisiq/kinesisiq-logo.png" width={48} height={48} alt="" />
       <span>
         KinesisIQ <small>Inc.</small>
       </span>
@@ -40,7 +40,7 @@ export function HeroLogos() {
         </filter>
       </defs>
       <image
-        href="/images/kinesisiq/kinesisiq.webp"
+        href="/images/kinesisiq/kinesisiq-hero-logo.webp"
         x="-23"
         y="-95"
         width="246"
@@ -50,7 +50,7 @@ export function HeroLogos() {
       />
       <path d="M210 28h18m-9-9v18" stroke="currentColor" strokeWidth="1.6" />
       <image
-        href="/images/kinesisiq/aporia.jpg"
+        href="/images/kinesisiq/aporia-logo.webp"
         x="221"
         y="-2"
         width="176"

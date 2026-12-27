@@ -134,7 +134,7 @@
 .kiq-architecture figcaption { text-align: right; }
 .kiq-architecture .kiq-textlink { font-size: 14px; margin-top: 16px; }
 .kiq-statement {
-  background: linear-gradient(90deg, #081424 8%, #081424b8 50%, #08142455), url(/images/kinesisiq/enterprise.webp) center 54%/cover;
+  background: linear-gradient(90deg, #081424 8%, #081424b8 50%, #08142455), url(/images/kinesisiq/freight-container-terminal.webp) center 54%/cover;
 }
 .kiq-statement h2 { font-size: clamp(46px, 5.15vw, 85px); line-height: 1.14; }
 .kiq-use:not(.kiq-section), .kiq-field, .kiq-table { margin-top: clamp(38px, 4vw, 68px); }
@@ -190,7 +190,7 @@ aside.kiq-quote { display: block; }
 .kiq-missing { min-height: 70svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 55px 6%; }
 .kiq-missing img { margin-bottom: 25px; }
 .kiq-missing .kiq-button { margin-top: 32px; }
-.kiq-contact { background: linear-gradient(180deg,#060e1c 25%,#060e1cd9 70%,#060e1c88), url(/images/kinesisiq/toronto.webp) bottom right/cover; }
+.kiq-contact { background: linear-gradient(180deg,#060e1c 25%,#060e1cd9 70%,#060e1c88), url(/images/kinesisiq/toronto-skyline.webp) bottom right/cover; }
 .kiq-contact > div { align-items: start; min-height: calc(100svh - 81px); }
 .kiq-form { display: grid; gap: 24px; background: #0b192beb; padding: clamp(24px,3vw,50px); border: 1px solid var(--line); border-radius: 8px; }
 .kiq-form label { display: grid; gap: 9px; font-size: 15px; font-weight: 500; }

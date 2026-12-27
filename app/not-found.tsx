@@ -7,7 +7,7 @@ export default function NotFound() {
     <>
       <main className="kiq kiq-missing">
         <Image
-          src="/images/kinesisiq/wordmark.png"
+          src="/images/kinesisiq/wordkinesisiq-logo.png"
           width={128}
           height={128}
           alt="KinesisIQ Inc."

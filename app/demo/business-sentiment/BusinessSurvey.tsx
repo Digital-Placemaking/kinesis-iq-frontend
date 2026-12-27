@@ -237,7 +237,7 @@ export default function BusinessSurvey() {
             aria-label="KinesisIQ demos"
           >
             <Image
-              src="/images/kinesisiq/mark.png"
+              src="/images/kinesisiq/kinesisiq-logo.png"
               alt=""
               width={45}
               height={45}

@@ -1,25 +1,25 @@
 # KinesisIQ Inc. image sources
 
-The hero uses `kinesisiq.webp` from the supplied Kinesis IQ Logo PNG and `aporia.jpg` from KinesisIQ Home Page.docx. The SVG in `Brand.tsx` frames the two wordmarks together.
+The hero uses `kinesisiq-hero-logo.webp` from the supplied Kinesis IQ Logo PNG and `aporia-logo.webp` from KinesisIQ Home Page.docx. The SVG in `Brand.tsx` frames the two wordmarks together.
 
-The home page uses the waterfront and original particle data from version 8 of the [Toronto site](https://kinesisiq-toronto.breathtakingray6.chatgpt.site/). The image `waterfront.webp` is the still frame for `toronto.bin`. The adapted OpenStreetMap geometry is available as `toronto.geo.json` under ODbL. The separate `toronto.webp` illustration remains on the contact page.
+The home page uses the waterfront and original particle data from version 8 of the [Toronto site](https://kinesisiq-toronto.breathtakingray6.chatgpt.site/). The image `toronto-waterfront.webp` is the still frame for `toronto.bin`. The adapted OpenStreetMap geometry is available as `toronto.geo.json` under ODbL. The separate `toronto-skyline.webp` illustration remains on the contact page.
 
-The four illustrations listed below in `public/images/kinesisiq/` were created with the built-in Imagegen tool and encoded as WebP. The scenes are illustrative. Do not present them as photographs of pilot sites. The JPEG architecture diagrams come from the supplied briefs and handouts. The PNG brand assets and browser icons use the two supplied KinesisIQ marks.
+The four illustrations listed below in `public/images/kinesisiq/` were created with the built-in Imagegen tool and encoded as WebP. The scenes are illustrative. Do not present them as photographs of pilot sites. The architecture diagrams are full-resolution WebP encodings of the JPEGs in the supplied briefs and handouts. The PNG brand assets and browser icons use the two supplied KinesisIQ marks.
 
 ## Generation prompts
 
-### toronto.webp
+### toronto-skyline.webp
 
 Use case: stylized-concept. Create an exceptional premium website background artwork alone, cinematic wide 2:1 landscape at highest detail. Panoramic digital twin of Toronto downtown from Lake Ontario at midnight seen slightly from above, every glass building and street entirely constructed out of millions of precise silver and ice-blue glowing lidar points, fine architectural wireframe edges and transparent tiny illuminated windows. On the RIGHT the iconic elegant single CN Tower at 72 percent across the width, its tip at 13 percent from the top with a warm pinprick amber beacon, slender bright and recognizable, with the luminous white domed Rogers Centre just to its left. Varying heights of dense highrises extend to and beyond right edge. Several beautifully flowing long delicate champagne gold and warm amber light trails with luminous points weave diagonally up through the city from bottom middle to upper right, as if data passing through. Foreground traces of blue and gold points in graceful paths across the dark lake. City base at 75% height. Dramatic, sophisticated, intricate, precise, high contrast, fine grain, stunning clarity, restrained light bloom. Deep midnight ink navy #060e1c sky with sparse star-like dust. CRITICAL: entire left 42% must be near empty dark midnight navy negative space for future typesetting fading through subtle particles into the city. Edge to edge image. No text, no letters, no typography, no graphic UI or borders, no logos.
 
-### transportation.webp
+### cross-border-bridge-traffic.webp
 
 Use case: photorealistic-natural. Create a premium editorial photograph for a Canadian predictive intelligence company's industry page. Aerial oblique view looking along the two parallel spans of a massive steel arch and truss international highway bridge crossing a deep blue river in the Great Lakes, inspired by the Blue Water Bridge between Sarnia and Port Huron. Freight trucks and cars on the decks, warm tiny streetlights receding diagonally toward a distant low industrial shore. Moody, expansive sense of distance, blue hour. Cinematic, authentic documentary photography at twilight, sophisticated deep ink blue shadows, steel blues, soft gold natural glow, hints of orange, lifelike texture and perfect detail. Art directed like an award winning magazine feature. Landscape 3:2 image, strong central composition suitable for a square crop. No graphic overlays, no lettering, no watermarks, no visible logos or legible text.
 
-### civic.webp
+### toronto-streetcar-crossing.webp
 
 Use case: photorealistic-natural. Create a premium editorial photograph for a Canadian predictive intelligence company's industry page. Downtown Toronto at street level, an iconic red and white modern Toronto streetcar gliding through a busy downtown intersection in the middle distance, commuters in dark coats crossing in the foreground with subtle motion blur, towering glass buildings reflecting golden sunlight. A candid, instantly recognizable slice of the city. Damp pavement, glowing tram rails. Cinematic, authentic documentary photography at twilight, sophisticated deep ink blue shadows, steel blues, soft gold natural glow, hints of orange, lifelike texture and perfect detail. Art directed like an award winning magazine feature. Landscape 3:2 image, strong central composition suitable for a square crop. No graphic overlays, no lettering, no watermarks, no visible logos or legible text.
 
-### enterprise.webp
+### freight-container-terminal.webp
 
 Use case: photorealistic-natural. Create a premium editorial photograph for a Canadian predictive intelligence company's industry page. A beautiful patterned almost straight down aerial of a highly organized intermodal freight terminal at dusk, orderly textured rows of navy, rust and amber shipping containers with a lit diagonal roadway through them, one sharply focused white semi-truck carrying an orange container, huge orange metal gantry cranes casting shadows across the stacks. Striking interplay of scale, depth and geometry.  Cinematic, authentic documentary photography at twilight, sophisticated deep ink blue shadows, steel blues, soft gold natural glow, hints of orange, lifelike texture and perfect detail. Art directed like an award winning magazine feature. Landscape 3:2 image, strong central composition suitable for a square crop. No graphic overlays, no lettering, no watermarks, no visible logos or legible text.
