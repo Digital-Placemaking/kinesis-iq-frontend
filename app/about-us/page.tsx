@@ -7,12 +7,9 @@ import {
   Fieldwork,
   Photo,
 } from "../components/marketing/Content";
+import { publicMetadata } from "@/lib/public-site";
 
-export const metadata = {
-  title: "About",
-  description:
-    "KinesisIQ Inc. connects behavioural signals and tests the evidence behind predictions with Aporia.",
-};
+export const metadata = publicMetadata("/about-us");
 
 const stages = [
   ["Events", "A resident reports a delay. A sensor records a slower crossing."],

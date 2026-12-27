@@ -10,12 +10,9 @@ import {
   Photo,
 } from "../components/marketing/Content";
 import { Enterprise } from "../components/marketing/Enterprise";
+import { publicMetadata } from "@/lib/public-site";
 
-export const metadata = {
-  title: "How It Works",
-  description:
-    "How KinesisIQ and Aporia connect and evaluate signals in transportation, civic systems and enterprise operations.",
-};
+export const metadata = publicMetadata("/how-it-works");
 
 const sectors = [
   {

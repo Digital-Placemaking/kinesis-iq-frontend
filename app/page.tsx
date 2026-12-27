@@ -11,10 +11,9 @@ import { Enterprise } from "./components/marketing/Enterprise";
 import { IntelligenceFlow } from "./components/marketing/IntelligenceFlow";
 import { HeroLogos } from "./components/marketing/Brand";
 import { Skyline } from "./components/marketing/Skyline";
+import { homeSchema, publicMetadata } from "@/lib/public-site";
 
-export const metadata = {
-  title: { absolute: "KinesisIQ Inc. | Governed Predictive Intelligence" },
-};
+export const metadata = publicMetadata("/");
 
 const testimonials = [
   {
@@ -32,6 +31,12 @@ const testimonials = [
 export default function HomePage() {
   return (
     <main id="main" className="kiq">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <AuthCallbackHandler />
       <section className="kiq-hero">
         <div className="kiq-wrap kiq-intro">

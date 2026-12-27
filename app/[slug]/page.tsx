@@ -66,7 +66,10 @@ export async function generateMetadata({ params }: TenantPageProps) {
   const { tenant } = await getTenantBySlug(slug);
 
   return {
+    robots: { index: Boolean(tenant?.active), follow: Boolean(tenant?.active) },
     title: tenant?.name || "Tenant",
-    description: `Access VIP Events & Exclusive Offers from ${tenant?.name}`,
+    description: tenant?.name
+      ? `Access VIP events and exclusive offers from ${tenant.name}.`
+      : undefined,
   };
 }

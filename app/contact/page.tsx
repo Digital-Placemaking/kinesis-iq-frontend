@@ -1,6 +1,7 @@
 import { ContactForm } from "./ContactForm";
+import { publicMetadata } from "@/lib/public-site";
 
-export const metadata = { title: "Contact" };
+export const metadata = publicMetadata("/contact");
 
 export default async function ContactPage({
   searchParams,

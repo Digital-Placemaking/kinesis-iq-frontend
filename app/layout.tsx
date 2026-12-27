@@ -7,6 +7,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { siteUrl } from "@/lib/public-site";
 import PublicLayout from "./components/PublicLayout";
 import "./globals.css";
 import "./components/marketing/marketing.css";
@@ -22,6 +23,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  // Only marketing pages and existing tenant landing pages opt into indexing.
+  robots: { index: false, follow: false },
   title: {
     default: "KinesisIQ Inc.",
     template: "%s | KinesisIQ Inc.",
@@ -54,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-CA" suppressHydrationWarning>
       <head>
         {/* 
           Safe use of dangerouslySetInnerHTML: 
